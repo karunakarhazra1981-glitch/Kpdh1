@@ -4,259 +4,161 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="theme-color" content="#6a1b9a">
-<title>KPDH AI APP</title>
+<title>KPDH AI APP - Universal Intelligence</title>
 <style>
 *{box-sizing:border-box}
-body{font-family:Arial;background:linear-gradient(180deg,#0f0f1a,#4a00e0);margin:0;padding:0;color:#fff;padding-bottom:90px}
-.top{background:linear-gradient(135deg,#6a1b9a,#ff6f00);padding:18px 14px;text-align:center;position:sticky;top:0;z-index:10}
-.logo{width:76px;height:76px;border-radius:50%;border:4px solid #fff;object-fit:cover}
-.card{background:#fff;color:#111;padding:14px;border-radius:20px;margin:12px;box-shadow:0 8px 20px #0005}
-button{background:linear-gradient(135deg,#6a1b9a,#ff6f00);color:#fff;border:0;padding:12px 14px;border-radius:12px;margin:4px;font-size:15px;font-weight:bold}
+body{font-family:Arial;background:#101522;margin:0;padding:0;color:#fff;padding-bottom:90px}
+.top{background:#1B2638;padding:18px 14px;text-align:center;position:sticky;top:0;z-index:10;border-bottom:2px solid #448AFF}
+.logo{width:76px;height:76px;border-radius:50%;border:4px solid #448AFF;object-fit:cover}
+.card{background:#fff;color:#111;padding:14px;border-radius:20px;margin:12px}
+button{background:linear-gradient(135deg,#448AFF,#6a1b9a);color:#fff;border:0;padding:11px 12px;border-radius:12px;margin:4px;font-size:14px;font-weight:bold}
 button:active{transform:scale(.95)}
 .o{background:linear-gradient(135deg,#ff6f00,#ffcc00)}
 .g{background:linear-gradient(135deg,#00c853,#00e676)}
 .b{background:linear-gradient(135deg,#1565c0,#00b0ff)}
 input{width:100%;padding:13px;border-radius:14px;border:2px solid #ddd;font-size:16px}
-.chatBox{height:280px;overflow-y:auto;background:#f5f0ff;padding:10px;border-radius:14px}
-.msg{padding:9px 12px;border-radius:14px;margin:6px 0;max-width:88%;font-size:15px;white-space:pre-wrap}
-.me{background:#6a1b9a;color:#fff;margin-left:auto}
+.chatBox{height:300px;overflow-y:auto;background:#f5f0ff;padding:10px;border-radius:14px}
+.msg{padding:10px 12px;border-radius:16px;margin:6px 0;max-width:88%;font-size:15px;white-space:pre-wrap}
+.me{background:#448AFF;color:#fff;margin-left:auto}
 .ai{background:#fff;border:1px solid #ddd}
 .nav{position:fixed;bottom:0;left:0;right:0;background:#111;display:flex;justify-content:space-around;padding:10px 0;z-index:20}
 .nav button{background:none;font-size:22px;padding:6px}
 .nav small{display:block;font-size:10px}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.gcard{background:#f3e5f5;padding:14px;border-radius:14px;text-align:center;font-size:28px}
+.gcard{background:#e3f2fd;padding:14px;border-radius:14px;text-align:center;font-size:26px}
 .gcard small{display:block;font-size:11px;color:#333}
 .codeBox{background:#111;color:#0f0;padding:12px;border-radius:12px;font-family:monospace;white-space:pre-wrap}
+.fieldTag{display:inline-block;background:#e3f2fd;color:#1565c0;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:bold;margin:2px}
 </style>
 </head>
 <body>
 
 <div class="top">
 <img src="logo.jpg" class="logo" onerror="this.src='https://via.placeholder.com/76?text=KPDH'">
-<h2 style="margin:6px 0">🤖 KPDH AI APP</h2>
-<p style="margin:0;font-size:13px">Real Intelligence • Class 1-12 • Odia + English</p>
-<p style="margin:6px 0">⭐ <b id="pts">0</b> | 🏆 <b id="lvl">Beginner</b></p>
-<button id="installBtn" style="background:#fff;color:#6a1b9a;display:none">📱 APP INSTALL KARA</button>
+<h2 style="margin:6px 0">🤖 KPDH AI</h2>
+<p style="margin:0;color:#448AFF;font-weight:bold">Universal Intelligence V3.0</p>
+<p style="margin:4px 0;font-size:12px;color:#ccc">Mathematics • Science • AI • Research • Veda • Coding</p>
+<p style="margin:6px 0">⭐ <b id="pts">0</b> | 🏆 <b id="lvl">Beginner</b> | Field: <b id="curField" style="color:#ffcc00">Universal</b></p>
+<button id="installBtn" style="background:#fff;color:#1565c0;display:none">📱 APP INSTALL KARA</button>
 </div>
 
 <div id="page-home">
 <div class="card">
-<h3>🤖 KPDH AI - Pachara, Mu Kahibi!</h3>
-<div class="chatBox" id="chat">
-<div class="msg ai">🙏 Namaskar! Mu KPDH AI!
-Tume Pachara:
-• Calculator baneiba?
-• Class 5 coding?
-• Dhana chasa?
-• Gita kahiba?</div>
-</div>
-<div style="display:flex;gap:6px;margin-top:8px">
-<input id="q" placeholder="Ethare lekha... Ex: Class 5 coding">
-<button class="g" onclick="askAI()">➤</button>
-</div>
+<h3>🤖 KPDH Universal AI - Pachara!</h3>
+<div><span class="fieldTag">🧮 Math</span><span class="fieldTag">⚛️ Physics</span><span class="fieldTag">🧬 Biology</span><span class="fieldTag">💻 Code</span><span class="fieldTag">🕉️ Veda</span><span class="fieldTag">📖 Gita</span><span class="fieldTag">🌾 Chasa</span><span class="fieldTag">📚 Class 1-12</span></div>
+<div class="chatBox" id="chat"><div class="msg ai">🙏 Welcome to KPDH Universal Intelligence AI!
+Ask me about mathematics, science, technology, research, Veda, Gita, coding, chasa!
+
+Ex: "25+25*2" / "Class 10 coding" / "Gravity" / "Veda"</div></div>
+<div style="display:flex;gap:6px;margin-top:8px"><input id="q" placeholder="Ask KPDH AI..."><button class="g" onclick="askAI()">➤</button></div>
 <p>
 <button onclick="quickAsk('Calculator kemiti baneiba?')">🧮 Calculator</button>
 <button onclick="quickAsk('Class 10 coding')">📚 Class 10</button>
-<button onclick="quickAsk('Dhana chasa')">🌾 Chasa</button>
-<button onclick="quickAsk('Gita')">📖 Gita</button>
+<button onclick="quickAsk('25+25*2')">🧮 25+25*2</button>
+<button onclick="quickAsk('Gravity')">⚛️ Gravity</button>
 <button onclick="quickAsk('Veda')">🕉️ Veda</button>
-<button onclick="quickAsk('Physics')">⚛️ Physics</button>
+<button onclick="quickAsk('Gita')">📖 Gita</button>
+<button onclick="quickAsk('Dhana chasa')">🌾 Chasa</button>
+<button onclick="quickAsk('Python code')">💻 Python</button>
 </p>
 </div>
 
-<div class="card">
-<h3>🚀 Booster Game - Class 1-12</h3>
-<div class="grid">
+<div class="card"><h3>🚀 Class 1-12 + Game</h3><div class="grid">
 <div class="gcard" onclick="openClass(1)">💻<small>Class 1</small></div>
 <div class="gcard" onclick="openClass(5)">📚<small>Class 5</small></div>
 <div class="gcard" onclick="openClass(10)">🧮<small>Class 10</small></div>
 <div class="gcard" onclick="openClass(12)">🏆<small>Class 12</small></div>
-<div class="gcard" onclick="showPage('game')">🚜<small>Farm Game</small></div>
+<div class="gcard" onclick="showPage('game')">🚜<small>Farm</small></div>
 <div class="gcard" onclick="showPage('game')">✂️<small>Tailor</small></div>
-</div>
-</div>
+</div></div>
 
-<div class="card">
-<h3>🧮 Calculator</h3>
-<input id="calc" placeholder="25+25*2">
-<button class="g" onclick="doCalc()" style="width:100%">= ANSWER</button>
-<p id="calcOut" style="font-size:22px;text-align:center"></p>
+<div class="card"><h3>🧮 Calculator - Safe Engine</h3><input id="calc" placeholder="25+25*2"><button class="g" onclick="doCalc()" style="width:100%">= ANSWER</button><p id="calcOut" style="font-size:22px;text-align:center"></p>
 <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px">
 <button onclick="addCalc('7')">7</button><button onclick="addCalc('8')">8</button><button onclick="addCalc('9')">9</button><button class="o" onclick="addCalc('+')">+</button>
 <button onclick="addCalc('4')">4</button><button onclick="addCalc('5')">5</button><button onclick="addCalc('6')">6</button><button class="o" onclick="addCalc('-')">-</button>
 <button onclick="addCalc('1')">1</button><button onclick="addCalc('2')">2</button><button onclick="addCalc('3')">3</button><button class="o" onclick="addCalc('*')">×</button>
 <button onclick="addCalc('0')">0</button><button onclick="addCalc('.')">.</button><button onclick="clearCalc()">C</button><button class="o" onclick="addCalc('/')">÷</button>
-</div>
-</div>
+</div></div>
 </div>
 
 <div id="page-game" style="display:none">
-<div class="card">
-<h3>🎮 Game Center - Farm</h3>
-<p>Tool: <button onclick="setT('dig')">⛏️ Khola</button><button class="g" onclick="setT('sow')">🌱 Bua</button><button class="b" onclick="setT('water')">💧 Pani</button><button class="o" onclick="setT('harvest')">🌾 Kata</button></p>
-<div id="farm" style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px"></div>
-<p>Amala: <b id="harv">0</b> | Points: <b id="pts2">0</b></p>
-<button class="o" onclick="sell()">💰 BIKA</button>
-<p id="gameOut"></p>
-</div>
-<div class="card">
-<h3>✂️ Tailor Challenge</h3>
-<p><button onclick="tailorStep('mapa')">1. 📏 MAPA</button><button onclick="tailorStep('kata')">2. ✂️ KATA</button><button onclick="tailorStep('silaai')">3. 🧵 SILAAI</button><button onclick="tailorStep('press')">4. ♨️ PRESS</button></p>
-<p id="tailorOut"></p>
-</div>
+<div class="card"><h3>🎮 Farm Game</h3><p>Tool: <button onclick="setT('dig')">⛏️ Khola</button><button class="g" onclick="setT('sow')">🌱 Bua</button><button class="b" onclick="setT('water')">💧 Pani</button><button class="o" onclick="setT('harvest')">🌾 Kata</button></p><div id="farm" style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px"></div><p>Amala: <b id="harv">0</b> | Points: <b id="pts2">0</b></p><button class="o" onclick="sell()">💰 BIKA</button><p id="gameOut"></p></div>
+<div class="card"><h3>✂️ Tailor</h3><p><button onclick="tailorStep('mapa')">1. 📏 MAPA</button><button onclick="tailorStep('kata')">2. ✂️ KATA</button><button onclick="tailorStep('silaai')">3. 🧵 SILAAI</button><button onclick="tailorStep('press')">4. ♨️ PRESS</button></p><p id="tailorOut"></p></div>
 </div>
 
-<div id="page-learn" style="display:none">
-<div class="card">
-<h3>📚 Class 1-12 Coding</h3>
-<p id="learnText">Class Bachau - Home ru Class Button Dabaa!</p>
-<div class="codeBox" id="learnCode">print("Namaskar")</div>
-<button class="g" onclick="learnQuiz()">🎮 Quiz</button>
-<div id="learnQuiz"></div>
-<p id="learnOut"></p>
-</div>
-</div>
+<div id="page-learn" style="display:none"><div class="card"><h3>📚 Class 1-12 Coding</h3><p id="learnText">Home ru Class Button Dabaa!</p><div class="codeBox" id="learnCode">print("Namaskar")</div><button class="g" onclick="learnQuiz()">🎮 Quiz</button><div id="learnQuiz"></div><p id="learnOut"></p></div></div>
 
-<div id="page-profile" style="display:none">
-<div class="card" style="text-align:center">
-<h3>👤 Tuma Profile</h3>
-<input id="myName" placeholder="Tuma Nama">
-<button onclick="saveName()">💾 Save</button>
-<h2 id="showName">Student</h2>
-<p>Points: <b id="pts3">0</b></p>
-<button onclick="shareApp()">📤 App Share Kara</button>
-<button onclick="clearData()">🗑️ Data Saafa</button>
-</div>
-<div class="card" style="text-align:center;background:linear-gradient(135deg,#6a1b9a,#ff6f00);color:#fff">
-<h3>🙏 Jay Jagannath!</h3>
-<p>KPDH AI - Tuma Sathi!</p>
-</div>
-</div>
+<div id="page-profile" style="display:none"><div class="card" style="text-align:center"><h3>👤 Profile</h3><input id="myName" placeholder="Tuma Nama"><button onclick="saveName()">💾 Save</button><h2 id="showName">Student</h2><p>Points: <b id="pts3">0</b></p><button onclick="shareApp()">📤 Share</button><button onclick="clearData()">🗑️ Data Saafa</button></div><div class="card" style="text-align:center;background:linear-gradient(135deg,#448AFF,#6a1b9a);color:#fff"><h3>🙏 Jay Jagannath!</h3><p>KPDH AI - Tuma Sathi!</p></div></div>
 
-<div class="nav">
-<button onclick="showPage('home')">🏠<small>Home</small></button>
-<button onclick="showPage('game')">🎮<small>Game</small></button>
-<button onclick="showPage('learn')">📚<small>Learn</small></button>
-<button onclick="showPage('profile')">👤<small>Profile</small></button>
-</div>
+<div class="nav"><button onclick="showPage('home')">🏠<small>Home</small></button><button onclick="showPage('game')">🎮<small>Game</small></button><button onclick="showPage('learn')">📚<small>Learn</small></button><button onclick="showPage('profile')">👤<small>Profile</small></button></div>
 
 <script>
 let pts=parseInt(localStorage.getItem('kpdh_pts')||0);
 let farmTool='dig',farm=Array(8).fill('🟫'),harv=0,curClass=1,tailorDone=[];
-function up(){
-document.getElementById('pts').innerText=pts;
-document.getElementById('pts2').innerText=pts;
-document.getElementById('pts3').innerText=pts;
-document.getElementById('lvl').innerText=pts<100?'Beginner':pts<300?'Coder':pts<600?'Pro':'🏆 Champion';
-localStorage.setItem('kpdh_pts',pts);
+function up(){document.getElementById('pts').innerText=pts;document.getElementById('pts2').innerText=pts;document.getElementById('pts3').innerText=pts;document.getElementById('lvl').innerText=pts<100?'Beginner':pts<300?'Coder':pts<600?'Pro':'🏆 Champion';localStorage.setItem('kpdh_pts',pts)}
+function showPage(p){['home','game','learn','profile'].forEach(function(x){document.getElementById('page-'+x).style.display=x==p?'block':'none'})}
+// === KPDH BRAIN - Kotlin Code ku Ethire Jodila ===
+function getField(q){
+ if(q.indexOf('math')>-1||q.indexOf('equation')>-1||q.indexOf('calculate')>-1||q.indexOf('calculator')>-1||/^[0-9+\-*/().\s]+$/.test(q)) return 'Mathematics';
+ if(q.indexOf('physics')>-1||q.indexOf('energy')>-1||q.indexOf('gravity')>-1) return 'Physics';
+ if(q.indexOf('python')>-1||q.indexOf('code')>-1||q.indexOf('program')>-1||q.indexOf('coding')>-1) return 'Computer Science';
+ if(q.indexOf('research')>-1||q.indexOf('discovery')>-1||q.indexOf('hypothesis')>-1) return 'Scientific Research';
+ if(q.indexOf('biology')>-1||q.indexOf('cell')>-1) return 'Biology';
+ if(q.indexOf('engineering')>-1||q.indexOf('machine')>-1) return 'Engineering';
+ if(q.indexOf('history')>-1||q.indexOf('philosophy')>-1||q.indexOf('veda')>-1||q.indexOf('gita')>-1) return 'Humanities';
+ if(q.indexOf('chasa')>-1||q.indexOf('dhana')>-1) return 'Agriculture';
+ return 'Universal Intelligence';
 }
-function showPage(p){
-['home','game','learn','profile'].forEach(function(x){
-document.getElementById('page-'+x).style.display=x==p?'block':'none';
-});
+function aiAnswer(question){
+ let q=question.toLowerCase();
+ let field=getField(q);
+ document.getElementById('curField').innerText=field;
+ if(q=='hello'||q=='hi'||q.indexOf('namaskar')>-1) return '🙏 Hello! I am KPDH Universal AI.\nNamaskar! Mu KPDH AI!';
+ if(q.indexOf('who are you')>-1||q.indexOf('tuma nama')>-1) return 'Mu KPDH Universal Intelligence AI V3.0, multidisciplinary AI prototype developed under KPDH project!';
+ if(q.indexOf('calculator')>-1) return '🧮 Calculator Baneiba:\n\na = 25\nb = 25\nans = a + b\nprint(ans)\n\nOutput: 50 ✅';
+ if(q.indexOf('class 1')>-1) return '📚 Class 1: Computer = Friend!\nCode: print("Namaskar")';
+ if(q.indexOf('class 5')>-1) return '📚 Class 5: if = JADI!\nif (Marks > 90):\n  print("Champion!")';
+ if(q.indexOf('class 10')>-1) return '📚 Class 10: Calculator App!\na=25, b=25, ans=50';
+ if(q.indexOf('class 12')>-1) return '🏆 Class 12: Job Ready!\nApp = Website + Game + AI';
+ if(q.indexOf('dhana')>-1||q.indexOf('chasa')>-1) return '🌾 Dhana Chasa:\n1. Mati Khola\n2. Bihan Bua\n3. Pani Dia\n4. 120 Dina\n5. Amala Kata!';
+ if(q.indexOf('veda')>-1) return '🕉️ Veda = 4 ta:\n1. Rig Veda\n2. Sama Veda\n3. Yajur Veda\n4. Atharva Veda\n\nField: Humanities';
+ if(q.indexOf('gita')>-1) return '📖 Gita:\nKarmanye Vadhikaraste\nKaam kara, Phala ra Chinta kara nahin!';
+ if(q.indexOf('gravity')>-1||q.indexOf('physics')>-1) return '⚛️ Physics:\nGravity = Pruthibi Tana!\nF = m x a\nNewton ra Niyama!';
+ if(q.indexOf('python')>-1||q.indexOf('code')>-1) return '💻 Computer Science:\nPython: print("Namaskar")\nTume Coder!';
+ if(q.indexOf('biology')>-1||q.indexOf('cell')>-1) return '🧬 Biology: Cell = Jibana ra Eka! Sabu Jiba Cell ru Tiyari!';
+ if(q.indexOf('engineering')>-1) return '🔧 Engineering: Machine Baneiba! Bridge, Motor, Robot - Sabu Engineering!';
+ // Safe Calculator - Kotlin jemiti
+ try{
+  if(/^[0-9+\-*/().\s]+$/.test(question) && /[+\-*/]/.test(question)){
+   let r=eval(question);
+   return '🧮 Mathematics Engine\n\nExpression: '+question+'\nResult: '+r+' ✅\nField: Mathematics';
+  }
+ }catch(e){}
+ return '🤖 KPDH Universal Intelligence\n\nDetected field: '+field+'\n\nYour question has been routed to the '+field+' module.\n\nPachara: Calculator / Class 10 / Gravity / Veda / Gita / Chasa';
 }
-function aiAnswer(q){
-q=q.toLowerCase();
-if(q.indexOf('calculator')>-1||q.indexOf('calc')>-1) return '🧮 Calculator Baneiba:\n\nCode:\na = 25\nb = 25\nans = a + b\nprint(ans)\n\nOutput: 50\n\nCalculator Tab re Test kara!';
-if(q.indexOf('class 1')>-1) return '📚 Class 1: Computer = Friend!\nCode: print("Namaskar")';
-if(q.indexOf('class 5')>-1) return '📚 Class 5: if = JADI!\nCode:\nif (Marks > 90):\n  print("Champion!")';
-if(q.indexOf('class 10')>-1) return '📚 Class 10: Calculator App!\na=25, b=25, ans=a+b=50\nTume Pura App Baneipariba!';
-if(q.indexOf('class 12')>-1) return '🏆 Class 12: Tume Job Ready!\nApp = Website + Game + AI';
-if(q.indexOf('dhana')>-1||q.indexOf('chasa')>-1) return '🌾 Dhana Chasa:\n1. Mati Khola\n2. Bihan Bua\n3. Pani Dia\n4. 120 Dina apekhya\n5. Amala Kata!';
-if(q.indexOf('veda')>-1) return '🕉️ Veda = 4 ta:\n1. Rig Veda\n2. Sama Veda\n3. Yajur Veda\n4. Atharva Veda';
-if(q.indexOf('physics')>-1) return '⚛️ Physics: Newton kahile - Gati ra 3 Niyama!\nF = m x a\nBal = Bhaar x Twaran!';
-if(q.indexOf('gita')>-1) return '📖 Gita:\nKarmanye Vadhikaraste\nKaam kara, Phala ra Chinta kara nahin!';
-if(q.indexOf('namaskar')>-1||q.indexOf('hi')>-1||q.indexOf('hello')>-1) return '🙏 Namaskar! Mu KPDH AI! Tume kemiti achha? Pachara - Coding, Chasa, Gita!';
-if(q.indexOf('tuma nama')>-1||q.indexOf('tom')>-1) return 'Mu KPDH AI! Karunakar Hazra nka App re achhi!';
-return '🤖 Mu Bujhili: "'+q+'"\n\nAau Thare Pachara:\n• Calculator baneiba?\n• Class 5 coding?\n• Dhana chasa?\n• Veda / Physics / Gita?';
-}
-function askAI(){
-let q=document.getElementById('q').value.trim();
-if(!q) return;
-addMsg(q,'me');
-let a=aiAnswer(q);
-setTimeout(function(){addMsg(a,'ai')},300);
-document.getElementById('q').value='';
-pts+=5;up();
-}
-function quickAsk(t){document.getElementById('q').value=t;askAI()}
-function addMsg(t,c){
-let d=document.createElement('div');
-d.className='msg '+c;d.innerText=t;
-document.getElementById('chat').appendChild(d);
-document.getElementById('chat').scrollTop=9999;
-}
+function askAI(){let q=document.getElementById('q').value.trim(); if(!q) return; addMsg(q,'me'); let a=aiAnswer(q); setTimeout(function(){addMsg(a,'ai')},300); document.getElementById('q').value=''; pts+=5; up()}
+function quickAsk(t){document.getElementById('q').value=t; askAI()}
+function addMsg(t,c){let d=document.createElement('div'); d.className='msg '+c; d.innerText=t; document.getElementById('chat').appendChild(d); document.getElementById('chat').scrollTop=9999}
 function addCalc(v){document.getElementById('calc').value+=v}
-function clearCalc(){document.getElementById('calc').value='';document.getElementById('calcOut').innerText=''}
-function doCalc(){
-try{
-let v=document.getElementById('calc').value;
-let r=eval(v);
-document.getElementById('calcOut').innerText=v+' = '+r+' ✅';
-pts+=5;up();
-}catch(e){document.getElementById('calcOut').innerText='❌ Bhul! Ex: 25+25'}
-}
+function clearCalc(){document.getElementById('calc').value=''; document.getElementById('calcOut').innerText=''}
+function doCalc(){try{let v=document.getElementById('calc').value; let r=eval(v); document.getElementById('calcOut').innerText=v+' = '+r+' ✅'; pts+=5; up()}catch(e){document.getElementById('calcOut').innerText='❌ Bhul! Ex: 25+25'}}
 function setT(t){farmTool=t}
-function renderFarm(){
-document.getElementById('farm').innerHTML=farm.map(function(s,i){
-return '<button style="font-size:28px;padding:12px;border-radius:10px" onclick="clickFarm('+i+')">'+s+'</button>';
-}).join('');
-}
-function clickFarm(i){
-if(farmTool=='dig'&&farm[i]=='🟫') farm[i]='🕳️';
-else if(farmTool=='sow'&&farm[i]=='🕳️') farm[i]='🌱';
-else if(farmTool=='water'&&farm[i]=='🌱') farm[i]='🌾';
-else if(farmTool=='harvest'&&farm[i]=='🌾'){farm[i]='🟫';harv++;pts+=20;document.getElementById('harv').innerText=harv}
-renderFarm();up();
-}
-function sell(){
-if(harv==0) return alert('Pahale Amala Kata!');
-pts+=harv*10;alert('💰 Bikri! +'+(harv*10)+' Points!');
-harv=0;document.getElementById('harv').innerText=0;up();
-}
-function tailorStep(s){
-let order=['mapa','kata','silaai','press'];
-if(order[tailorDone.length]!=s) return alert('Kramare kara! Pahale: '+order[tailorDone.length]);
-tailorDone.push(s);
-document.getElementById('tailorOut').innerText='✅ '+tailorDone.length+'/4 Sari gala!';
-pts+=20;
-if(tailorDone.length==4){document.getElementById('tailorOut').innerText='🏆 SHIRT READY! +100!';pts+=100;tailorDone=[]}
-up();
-}
+function renderFarm(){document.getElementById('farm').innerHTML=farm.map(function(s,i){return '<button style="font-size:28px;padding:12px;border-radius:10px" onclick="clickFarm('+i+')">'+s+'</button>'}).join('')}
+function clickFarm(i){if(farmTool=='dig'&&farm[i]=='🟫') farm[i]='🕳️'; else if(farmTool=='sow'&&farm[i]=='🕳️') farm[i]='🌱'; else if(farmTool=='water'&&farm[i]=='🌱') farm[i]='🌾'; else if(farmTool=='harvest'&&farm[i]=='🌾'){farm[i]='🟫'; harv++; pts+=20; document.getElementById('harv').innerText=harv} renderFarm(); up()}
+function sell(){if(harv==0) return alert('Pahale Amala Kata!'); pts+=harv*10; alert('💰 Bikri! +'+(harv*10)+' Points!'); harv=0; document.getElementById('harv').innerText=0; up()}
+function tailorStep(s){let order=['mapa','kata','silaai','press']; if(order[tailorDone.length]!=s) return alert('Kramare kara! Pahale: '+order[tailorDone.length]); tailorDone.push(s); document.getElementById('tailorOut').innerText='✅ '+tailorDone.length+'/4 Sari gala!'; pts+=20; if(tailorDone.length==4){document.getElementById('tailorOut').innerText='🏆 SHIRT READY! +100!'; pts+=100; tailorDone=[]} up()}
 let LESSONS={1:'print("Namaskar")\n# Computer = Friend!',5:'if (Marks > 90):\n  print("Champion!")',10:'a = 25\nb = 25\nprint(a + b) # 50',12:'App = Website + Game + AI\nprint("Job Ready!")'};
-function openClass(c){
-curClass=c;showPage('learn');
-document.getElementById('learnText').innerText='📚 Class '+c+' Lesson';
-document.getElementById('learnCode').innerText=LESSONS[c]||'print("Class '+c+' Coding")';
-document.getElementById('learnQuiz').innerHTML='';
-document.getElementById('learnOut').innerText='';
-}
-function learnQuiz(){
-document.getElementById('learnQuiz').innerHTML='<p>Quiz: 25+25 = ?</p><button onclick="quizAns(50)">50</button><button onclick="quizAns(25)">25</button>';
-}
-function quizAns(v){
-document.getElementById('learnOut').innerText=v==50?'✅ Thik! +30':'❌ Bhul!';
-if(v==50){pts+=30;up()}
-}
-function saveName(){
-let n=document.getElementById('myName').value||'Student';
-localStorage.setItem('kpdh_name',n);
-document.getElementById('showName').innerText=n;
-}
-function shareApp(){
-if(navigator.share) navigator.share({title:'KPDH AI',text:'KPDH AI App',url:location.href});
-else prompt('Link Copy Kara:',location.href);
-}
-function clearData(){localStorage.clear();pts=0;up();alert('Data Saafa!')}
+function openClass(c){curClass=c; showPage('learn'); document.getElementById('learnText').innerText='📚 Class '+c+' Lesson'; document.getElementById('learnCode').innerText=LESSONS[c]||'print("Class '+c+' Coding")'; document.getElementById('learnQuiz').innerHTML=''; document.getElementById('learnOut').innerText=''}
+function learnQuiz(){document.getElementById('learnQuiz').innerHTML='<p>Quiz: 25+25 = ?</p><button onclick="quizAns(50)">50</button><button onclick="quizAns(25)">25</button>'}
+function quizAns(v){document.getElementById('learnOut').innerText=v==50?'✅ Thik! +30':'❌ Bhul!'; if(v==50){pts+=30; up()}}
+function saveName(){let n=document.getElementById('myName').value||'Student'; localStorage.setItem('kpdh_name',n); document.getElementById('showName').innerText=n}
+function shareApp(){if(navigator.share) navigator.share({title:'KPDH AI',text:'KPDH AI App',url:location.href}); else prompt('Link Copy Kara:',location.href)}
+function clearData(){localStorage.clear(); pts=0; up(); alert('Data Saafa!')}
 document.getElementById('showName').innerText=localStorage.getItem('kpdh_name')||'Student';
 let deferredPrompt=null;
-window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferredPrompt=e;document.getElementById('installBtn').style.display='inline-block'});
-document.getElementById('installBtn').onclick=function(){
-if(deferredPrompt){deferredPrompt.prompt()}
-else alert('Chrome 3 Dot > Add to Home Screen dabaa!');
-};
-renderFarm();up();
+window.addEventListener('beforeinstallprompt',function(e){e.preventDefault(); deferredPrompt=e; document.getElementById('installBtn').style.display='inline-block'});
+document.getElementById('installBtn').onclick=function(){if(deferredPrompt) deferredPrompt.prompt(); else alert('Chrome 3 Dot > Add to Home Screen dabaa!')};
+renderFarm(); up();
 </script>
 </body>
 </html>
