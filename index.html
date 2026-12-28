@@ -1,85 +1,36 @@
 <!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>KPDH SUPER APP</title>
-<style>body{font-family:Arial;background:#f3e5f5;margin:0;padding:10px}header{background:#6a1b9a;color:#fff;padding:14px;border-radius:16px;text-align:center}.logo{width:90px;height:90px;border-radius:50%;border:3px solid gold;object-fit:cover}.poster{width:100%;border-radius:14px;margin:8px 0}.tabs{display:flex;gap:6px;overflow-x:auto;padding:6px 0;position:sticky;top:0;background:#f3e5f5;z-index:9}.tabs button{white-space:nowrap;background:#fff;color:#6a1b9a;border:2px solid #6a1b9a;font-weight:bold}.tabs button.on{background:#6a1b9a;color:#fff}.card{background:#fff;padding:14px;border-radius:14px;margin:10px 0;box-shadow:0 2px 8px #0002}button{background:#6a1b9a;color:#fff;border:0;padding:11px 14px;border-radius:10px;margin:4px;font-size:15px}.o{background:#ff6f00}.g{background:#2e7d32}.b{background:#1565c0}input,select{width:94%;padding:11px;margin:5px 0;border-radius:10px;border:1px solid #ccc}.bar{height:12px;background:#ddd;border-radius:10px;overflow:hidden}.fill{height:100%;background:#4caf50;width:0%}.page{display:none}.page.on{display:block}</style></head>
+<style>body{font-family:Arial;background:#f3e5f5;margin:0;padding:10px}header{background:#6a1b9a;color:#fff;padding:14px;border-radius:16px;text-align:center}.logo{width:90px;height:90px;border-radius:50%;border:3px solid gold;object-fit:cover}.poster{width:100%;border-radius:14px;margin:8px 0}.card{background:#fff;padding:14px;border-radius:14px;margin:10px 0}button{background:#6a1b9a;color:#fff;border:0;padding:12px 16px;border-radius:10px;margin:4px;font-size:16px}input{width:92%;padding:12px;margin:5px 0;border-radius:10px;border:1px solid #ccc;font-size:16px}</style></head>
 <body>
-<header><img src="logo.jpg" class="logo" onerror="this.src='https://via.placeholder.com/90?text=KPDH'"><h1 style="margin:5px">👑 KPDH SUPER APP</h1><p style="margin:0">Veda + Science + AI + Skill + Dukan + School<br>By <b>Karunakar Hazra</b> | Balighai</p><p>⭐ Points: <b id="pts">0</b> | 🔥 Streak: <b id="streakTop">0</b> | 🏅 <b id="lvl">Beginner</b></p><div class="bar"><div class="fill" id="prog"></div></div></header>
+<header><img src="logo.jpg" class="logo" onerror="this.src='https://via.placeholder.com/90?text=KPDH'"><h1>👑 KPDH SUPER APP</h1><p>By Karunakar Hazra | Balighai</p><p>⭐ Points: <b id="pts">0</b></p></header>
 <img src="poster.jpg" class="poster" onerror="this.style.display='none'">
-<div class="tabs">
-<button id="t-home" class="on" onclick="showPage('home')">🏠 Home</button>
-<button id="t-brain" onclick="showPage('brain')">🧠 AI Brain</button>
-<button id="t-skill" onclick="showPage('skill')">🎯 Skill</button>
-<button id="t-dukan" onclick="showPage('dukan')">🏪 Dukan</button>
-<button id="t-school" onclick="showPage('school')">🏫 School</button>
-<button id="t-program" onclick="showPage('program')">📅 Program</button>
-<button id="t-more" onclick="showPage('more')">✨ More</button>
-</div>
 
-<!-- HOME -->
-<div id="home" class="page on">
-<div class="card"><h3>🙏 Namaskar!</h3><p>KPDH Super App re swagat! 1 App re sabu achi.</p><button onclick="showPage('brain')">🧠 AI Brain</button><button class="o" onclick="showPage('skill')">🎯 Skill Sikha</button><button class="g" onclick="showPage('dukan')">🏪 Dukan Hisab</button><button class="b" onclick="showPage('school')">🏫 School</button></div>
-<div class="card"><h3>🔍 Quick Search</h3><input id="search" placeholder="Newton, Veda, Computer..."><button onclick="doSearch()">SEARCH</button><p id="searchOut"></p></div>
-<div class="card"><h3>🎯 Quick Quiz</h3><p id="q"></p><div id="opts"></div><p>Score: <b id="quizScore">0</b></p></div>
-<div class="card"><h3>➗ Calculator</h3><input id="calc" placeholder="2+3*4"><button onclick="doCalc()">= Hisab</button><p id="calcOut"></p></div>
-</div>
+<div class="card"><h2>🧠 AI BRAIN</h2><input id="q1" placeholder="Newton kan? lekha"><button onclick="ask()">PACHARA</button><p id="a1" style="font-size:18px"></p></div>
 
-<!-- BRAIN -->
-<div id="brain" class="page"><div class="card"><h3>🧠 AI Brain + Tutor</h3><input id="brainQ" placeholder="Kichi pacharantu..."><button onclick="brainAsk()">🧠 Pachara</button><p id="brainA"></p><button onclick="speakBrain()">🔊 Sunau</button></div>
-<div class="card"><h3>📚 AI Notes Generator</h3><input id="notesTopic" placeholder="Topic - ex: Photosynthesis"><button onclick="genNotes()">📚 Notes Baneiba</button><p id="notesOut"></p></div>
-<div class="card"><h3>📖 AI Story</h3><input id="storyName" placeholder="Hero Nama"><select id="storyType"><option>Motivation</option><option>Science</option><option>Veda</option><option>Funny</option></select><button onclick="genStory()">📖 Kahani</button><p id="storyOut"></p><button onclick="speakStory()">🔊 Sunau</button></div>
-<div class="card"><h3>➗ Maths Solver</h3><input id="mathQ" placeholder="25*4"><button onclick="solveMath()">Solve</button><p id="mathOut"></p></div>
-<div class="card"><h3>📝 AI Exam Paper</h3><select id="examSub"><option>Science</option><option>Maths</option><option>English</option><option>Odia</option><option>Computer</option><option>Business</option><option>Veda</option></select><button onclick="genPaper()">📝 Paper Baneiba</button><div id="paperOut"></div></div>
-</div>
+<div class="card"><h2>🔍 SEARCH</h2><input id="q2" placeholder="Veda, Computer..."><button onclick="srch()">SEARCH</button><p id="a2"></p></div>
 
-<!-- SKILL -->
-<div id="skill" class="page"><div class="card"><h3>🎯 Skill Library</h3><button onclick="showSkill('Computer')">💻 Computer</button><button onclick="showSkill('English')">🇬🇧 English</button><button onclick="showSkill('Business')">💰 Business</button><button onclick="showSkill('Mobile Repair')">📱 Mobile</button><button onclick="showSkill('Tailoring')">✂️ Tailoring</button><button onclick="showSkill('Farming')">🌾 Farming</button><p id="skillOut"></p></div>
-<div class="card"><h3>🎤 Interview Practice</h3><button onclick="nextInterview()">🎤 Question</button><p id="interQ"></p><input id="interAns" placeholder="Answer lekha"><button onclick="checkInterview()">Check</button><p id="interFeed"></p></div>
-<div class="card"><h3>💪 Health + Yoga</h3><button onclick="healthTip('Morning')">🌅 Sakala</button><button onclick="healthTip('Food')">🥗 Khadya</button><button onclick="yogaGuide('Easy')">🧘 Yoga</button><p id="healthOut"></p><p id="yogaOut"></p></div>
-<div class="card"><h3>🌾 Farming + 💰 Paisa</h3><select id="crop"><option>Dhana</option><option>Alu</option><option>Piaja</option></select><button onclick="farmGuide()">🌾 Guide</button><p id="farmOut"></p><input id="income" type="number" placeholder="Income"><input id="spend" type="number" placeholder="Kharacha"><button onclick="moneyGuide()">💰 Hisab</button><p id="moneyOut"></p></div>
-</div>
+<div class="card"><h2>🎯 QUIZ</h2><p id="qq"></p><div id="oo"></div><p>Score: <b id="sc">0</b></p></div>
 
-<!-- DUKAN -->
-<div id="dukan" class="page"><div class="card"><h3>🏪 Dukan Hisab</h3><input id="item" placeholder="Jinis"><input id="price" type="number" placeholder="Dama"><button class="o" onclick="addSale()">+ Bikri Add</button><div id="dlist"></div><h3>Total: ₹<span id="total">0</span></h3><button onclick="clearDukan()">🗑️ Clear</button></div>
-<div class="card"><h3>📸 Photo Homework / Bill</h3><input type="file" accept="image/*" onchange="previewHW(event)"><div id="hwPrev"></div><button onclick="submitHW()">✅ Submit +20</button><p id="hwStatus"></p></div></div>
+<div class="card"><h2>➗ CALCULATOR</h2><input id="c1" placeholder="2+3*4"><button onclick="calc()">HISAB</button><p id="c2"></p></div>
 
-<!-- SCHOOL -->
-<div id="school" class="page"><div class="card"><h3>🏫 Attendance</h3><input id="sName" placeholder="Student Nama"><button class="b" onclick="markAtt()">✅ Hajir</button><div id="attList"></div></div>
-<div class="card"><h3>📝 Homework</h3><input id="hw" placeholder="Homework"><button class="b" onclick="addHW()">+ Add</button><div id="hwList"></div></div>
-<div class="card"><h3>👨‍🏫 Teacher - Student List</h3><input id="stuName" placeholder="Student Nama"><button class="b" onclick="addStudent()">+ Student</button><div id="stuList"></div></div>
-<div class="card"><h3>📝 Exam - 5 Marks</h3><p id="examQ"></p><div id="examOpt"></div><p>Marks: <b id="examMarks">0</b>/5</p></div>
-<div class="card"><h3>📋 Result + Parent Report</h3><button class="b" onclick="showResult()">Result Dekha</button><div id="resultBox"></div><button class="b" onclick="parentReport()">Parent Report</button><div id="parentBox"></div></div>
-</div>
+<div class="card"><h2>🏪 DUKAN HISAB</h2><input id="d1" placeholder="Jinis"><input id="d2" type="number" placeholder="Dama"><button onclick="sale()">+ BIKRI</button><div id="dl"></div><h3>Total: Rs <span id="dt">0</span></h3></div>
 
-<!-- PROGRAM -->
-<div id="program" class="page"><div class="card"><h3>📅 30 Dina Program</h3><p>Day: <b id="progDay">1</b>/30</p><div id="todayTask"></div><button onclick="completeDay()">✅ Task Sari gala +20</button><button onclick="showAllDays()">📋 Sabu Dina</button><div id="allDays"></div></div>
-<div class="card"><h3>🎮 Memory Game</h3><p>Score: <b id="memScore">0</b></p><div id="memBoard" style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px"></div><button onclick="startMem()">🔄 Nua Game</button></div>
-<div class="card"><h3>⏰ Routine Maker</h3><select id="who"><option>Student</option><option>Chasi</option><option>Dukani</option><option>Gruhini</option></select><button onclick="makeRoutine()">Routine</button><p id="routineOut"></p></div>
-<div class="card"><h3>🏆 Certificate + Leaderboard</h3><input id="certName" placeholder="Nama"><button onclick="makeCert()">Certificate</button><div id="certBox" style="display:none;border:3px solid gold;padding:12px;text-align:center;border-radius:12px;background:#fffbe6"><h2>🏆 KPDH AI</h2><p>CERTIFICATE</p><h3 id="certNameOut"></h3><p>Points: <b id="certPts"></b></p><p>By Karunakar Hazra</p></div><br><button onclick="addLeader()">Leaderboard re Add</button><div id="lbList"></div></div>
-</div>
+<div class="card"><h2>📝 NOTES</h2><input id="n1" placeholder="Kichi lekha"><button onclick="note()">SAVE</button><div id="nl"></div></div>
 
-<!-- MORE -->
-<div id="more" class="page"><div class="card"><h3>🔊 Voice Teacher</h3><button onclick="speakLesson('Science')">🔬 Science</button><button onclick="speakLesson('Motivate')">💪 Motivate</button><button onclick="speakLesson('Veda')">🕉️ Veda</button><button onclick="stopSpeak()">⏹️ Banda</button></div>
-<div class="card"><h3>🎨 Drawing Idea</h3><button onclick="drawIdea('Easy')">🟢 Easy</button><button onclick="drawIdea('Medium')">🟡 Medium</button><p id="drawOut"></p></div>
-<div class="card"><h3>📸 AI Photo Teacher</h3><input type="file" accept="image/*" onchange="photoTeach(event)"><div id="photoTeachPrev"></div><p id="photoTeachOut"></p></div>
-<div class="card"><h3>📝 Notes</h3><input id="note" placeholder="Kichi lekha..."><button class="o" onclick="saveNote()">Save</button><div id="notesList"></div></div>
-<div class="card"><h3>📤 Share + Streak</h3><button onclick="shareApp()">📤 Share</button><button onclick="markToday()">🔥 Aji Asili</button><p>Streak: <b id="streak2">0</b></p></div>
-<div class="card" style="text-align:center"><img src="logo.jpg" style="width:60px;height:60px;border-radius:50%;border:2px solid gold" onerror="this.style.display='none'"><p><b>KPDH - Karunakar Pradhan Development Hub</b><br>🙏 Jay Jagannath!</p></div></div>
+<div class="card"><h2>🏆 CERTIFICATE</h2><input id="cn" placeholder="Tuma Nama"><button onclick="cert()">CERTIFICATE</button><div id="cb" style="display:none;border:3px solid gold;padding:12px;text-align:center;background:#fffbe6"><h2>🏆 KPDH AI</h2><h3 id="co"></h3><p>Points: <b id="cp"></b></p></div></div>
+
+<div class="card" style="text-align:center"><h3>🙏 Jay Jagannath!</h3><p>KPDH - Karunakar Pradhan Development Hub</p></div>
 
 <script>
-let pts=+localStorage.getItem('kpdh_prog_pts')||0;let streak=+localStorage.getItem('kpdh_streak')||0;let lastBrain='',lastStory='',lastRoutine='';
-function showPage(p){document.querySelectorAll('.page').forEach(x=>x.classList.remove('on'));document.getElementById(p).classList.add('on');document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('on'));document.getElementById('t-'+p).classList.add('on');window.scrollTo(0,0)}
-function update(){document.getElementById('pts').innerText=pts;document.getElementById('streakTop').innerText=streak;document.getElementById('streak2').innerText=streak;document.getElementById('lvl').innerText=pts<50?'Beginner':pts<150?'Intermediate':'Expert';document.getElementById('prog').style.width=Math.min(pts,100)+'%';localStorage.setItem('kpdh_prog_pts',pts)}
-function brainAsk(){let q=document.getElementById('brainQ').value;if(!q)return;let l=q.toLowerCase();let a='Bahut bhala prashna! "'+q+'" - Search re khoja, Notes re lekha!';if(l.includes('photo'))a='Photosynthesis: Gacha Surya + Pani + CO2 = Khadya + Oxygen.';if(l.includes('newton'))a='Newton: 1. Gati rahiba 2. F=m*a 3. Prati kriyara pratikriya.';if(l.includes('mu kie'))a='Tume Karunakar Hazra - Developer + Teacher + Founder!';if(l.includes('motivat'))a='Hariba ni! Daily 1% badhile 1 barsa pare 37 guna agaku jiba!';lastBrain=a;document.getElementById('brainA').innerText='🧠 '+a;pts+=5;update()}
-function speakBrain(){if(lastBrain)speechSynthesis.speak(new SpeechSynthesisUtterance(lastBrain))}
-function doSearch(){let q=document.getElementById('search').value.toLowerCase();let m={'newton':'Newton - F=m*a','veda':'Veda - 4 ta','computer':'Computer - Input->Process->Output','business':'Business - Bikri-Kharacha=Profit','photo':'Photosynthesis - Gacha khadya'};let o='Brain re pacharantu!';for(let k in m)if(q.includes(k))o=m[k];document.getElementById('searchOut').innerText=o}
-function showSkill(s){let m={'Computer':'Computer: Mouse, MS Word, Internet','English':'English: Daily 5 sabda','Business':'Business: Hisab, Customer','Mobile Repair':'Mobile: Parts, Battery, Software','Tailoring':'Tailoring: Mapa, Kata, Silaai','Farming':'Farming: Mati, Bihan, Pani'};document.getElementById('skillOut').innerText=m[s]}
-let quiz=[{q:'Newton 2nd?',o:['F=m*a','F=m/a','E=mc2','V=IR'],a:0},{q:'Water?',o:['H2O','CO2','O2','NaCl'],a:0},{q:'Photosynthesis?',o:['Oxygen','Nitrogen','Paisa','Mati'],a:0}];let qi=0,score=0;
-function showQuiz(){if(qi>=quiz.length){document.getElementById('q').innerText='Quiz Sari gala!';return}let c=quiz[qi];document.getElementById('q').innerText='Q'+(qi+1)+'. '+c.q;document.getElementById('opts').innerHTML=c.o.map((o,i)=>'<button onclick="checkQ('+i+')">'+o+'</button>').join(' ')}
-function checkQ(i){if(i==quiz[qi].a){score++;pts+=20;alert('✅ +20')}else alert('❌ Bhul!');document.getElementById('quizScore').innerText=score;qi++;update();showQuiz()}
-function doCalc(){try{document.getElementById('calcOut').innerText='= '+eval(document.getElementById('calc').value)}catch(e){document.getElementById('calcOut').innerText='Bhula!'}}
-function genNotes(){let t=document.getElementById('notesTopic').value;if(!t)return;document.getElementById('notesOut').innerHTML='<b>'+t+'</b><br>1. Paribhasa janantu<br>2. 2 Udharan mane rakhantu<br>3. Daily 10 min revise<br>4. Notes ku 3 thara padhantu!'}
-function genStory(){let n=document.getElementById('storyName').value||'Raju';let ty=document.getElementById('storyType').value;lastStory='Thare '+n+' thila. Se '+ty+' re bahut parishram kala, aau safal hela! Siksha: Hariba ni!';document.getElementById('storyOut').innerText=lastStory}
-function speakStory(){if(lastStory)speechSynthesis.speak(new SpeechSynthesisUtterance(lastStory))}
-function solveMath(){try{document.getElementById('mathOut').innerText='✅ = '+eval(document.getElementById('mathQ').value.replace(/x/g,'*'))}catch(e){document.getElementById('mathOut').innerText='Bhula hisab!'}}
-function genPaper(){let s=document.getElementById('examSub').value;document.getElementById('paperOut').innerHTML='<h3>KPDH EXAM - '+s+'</h3><p>1. '+s+' kan? Bujhai lekha. (5)<br>2. 2 ta udharan dia. (5)<br>3. 5 line lekha. (5)<br>4. Diagram anka. (5)<br>Total: 20</p>'}
-let interQs=[{q:'Tuma parichaya dia.',tip:'Nama+Gaa+Kan sikhucha'},{q:'Tuma gun kan?',tip:'Samaya re kaam kare'},{q:'5 barsa pare?',tip:'Bhalo kaam kari agaku jibi'}];let iq=0;
-function nextInterview(){if(iq>=interQs.length){document.getElementById('interQ').innerText='🎉 Ready!';return}document.getElementById('interQ').innerText='Q'+(iq+1)+'. '+interQs[iq].q;document.getElementById('interFeed').innerText='💡 '+interQs[iq].tip}
-function checkInterview(){if(document.getElementById('interAns').value.length<5)return alert('Lamba answer dia!');pts+=10;update();iq++;document.getElementById('inter
+let pts=0;
+function up(){document.getElementById('pts').innerText=pts}
+function ask(){let q=document.getElementById('q1').value.toLowerCase();let a='Bahut bhala prashna! Practice karile sabu sahaj heba!';if(q.includes('newton'))a='Newton: F = m x a. Prati kriyara pratikriya achi.';if(q.includes('photo'))a='Photosynthesis: Gacha Surya + Pani + CO2 = Khadya + Oxygen.';if(q.includes('veda'))a='Veda 4 ta: Rig, Yajur, Sama, Atharva.';if(q.includes('mu kie')||q.includes('nama'))a='Tume Karunakar Hazra - Founder + Teacher!';document.getElementById('a1').innerText='🧠 '+a;pts=pts+5;up()}
+function srch(){let q=document.getElementById('q2').value.toLowerCase();let o='Brain re pacharantu!';if(q.includes('newton'))o='Newton - F=m*a';if(q.includes('computer'))o='Computer - Input -> Process -> Output';if(q.includes('veda'))o='Veda - 4 ta Veda';document.getElementById('a2').innerText=o}
+let quiz=[{q:'Pani ra formula kan?',o:['H2O','CO2','O2'],a:0},{q:'2+3*4 = ?',o:['14','20','10'],a:0},{q:'Veda pratham kan?',o:['Rigveda','Sama','Yajur'],a:0}];let qi=0,score=0;
+function showQ(){let c=quiz[qi];if(!c){document.getElementById('qq').innerText='Quiz Sari gala!';return}document.getElementById('qq').innerText='Q: '+c.q;document.getElementById('oo').innerHTML=c.o.map((x,i)=>'<button onclick="chk('+i+')">'+x+'</button>').join(' ')}
+function chk(i){if(i==quiz[qi].a){score++;pts=pts+20;alert('✅ Thik! +20')}else{alert('❌ Bhul! Try Again')}document.getElementById('sc').innerText=score;qi++;up();showQ()}
+function calc(){try{document.getElementById('c2').innerText='= '+eval(document.getElementById('c1').value)}catch(e){document.getElementById('c2').innerText='Bhula Hisab!'}}
+let tot=0;function sale(){let n=document.getElementById('d1').value;let p=document.getElementById('d2').value;if(!n||!p)return;tot=tot+Number(p);document.getElementById('dl').innerHTML+='<p>'+n+' - Rs '+p+'</p>';document.getElementById('dt').innerText=tot;document.getElementById('d1').value='';document.getElementById('d2').value=''}
+function note(){let n=document.getElementById('n1').value;if(!n)return;document.getElementById('nl').innerHTML+='<p>✅ '+n+'</p>';document.getElementById('n1').value='';pts=pts+5;up()}
+function cert(){let n=document.getElementById('cn').value||'Student';document.getElementById('co').innerText=n;document.getElementById('cp').innerText=pts;document.getElementById('cb').style.display='block'}
+showQ();up();
+</script></body></html>
