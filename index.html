@@ -1,36 +1,65 @@
 <!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>KPDH SUPER APP</title>
-<style>body{font-family:Arial;background:#f3e5f5;margin:0;padding:10px}header{background:#6a1b9a;color:#fff;padding:14px;border-radius:16px;text-align:center}.logo{width:90px;height:90px;border-radius:50%;border:3px solid gold;object-fit:cover}.poster{width:100%;border-radius:14px;margin:8px 0}.card{background:#fff;padding:14px;border-radius:14px;margin:10px 0}button{background:#6a1b9a;color:#fff;border:0;padding:12px 16px;border-radius:10px;margin:4px;font-size:16px}input{width:92%;padding:12px;margin:5px 0;border-radius:10px;border:1px solid #ccc;font-size:16px}</style></head>
+<style>body{font-family:Arial;background:#f3e5f5;margin:0;padding:10px}header{background:#6a1b9a;color:#fff;padding:14px;border-radius:16px;text-align:center}.logo{width:90px;height:90px;border-radius:50%;border:3px solid gold;object-fit:cover}.poster{width:100%;border-radius:14px;margin:8px 0}.card{background:#fff;padding:14px;border-radius:14px;margin:10px 0}button{background:#6a1b9a;color:#fff;border:0;padding:12px 16px;border-radius:10px;margin:4px;font-size:16px}.o{background:#ff6f00}.g{background:#2e7d32}input{width:92%;padding:12px;margin:5px 0;border-radius:10px;border:1px solid #ccc;font-size:16px}.ans{background:#fffbe6;padding:12px;border-radius:10px;border-left:5px solid gold;font-size:17px}</style></head>
 <body>
 <header><img src="logo.jpg" class="logo" onerror="this.src='https://via.placeholder.com/90?text=KPDH'"><h1>👑 KPDH SUPER APP</h1><p>By Karunakar Hazra | Balighai</p><p>⭐ Points: <b id="pts">0</b></p></header>
 <img src="poster.jpg" class="poster" onerror="this.style.display='none'">
 
-<div class="card"><h2>🧠 AI BRAIN</h2><input id="q1" placeholder="Newton kan? lekha"><button onclick="ask()">PACHARA</button><p id="a1" style="font-size:18px"></p></div>
+<div class="card"><h2>🧠 KPDH AI BRAIN V2 - 100+ Data</h2><input id="q1" placeholder="Newton? Photosynthesis? Veda? Computer?"><button onclick="ask()">🧠 PACHARA</button><div id="a1" class="ans" style="display:none"></div><p>Try: <button onclick="quick('newton')">Newton</button><button onclick="quick('photosynthesis')">Photosynthesis</button><button onclick="quick('computer')">Computer</button><button onclick="quick('veda')">Veda</button><button onclick="quick('business')">Business</button></p></div>
 
-<div class="card"><h2>🔍 SEARCH</h2><input id="q2" placeholder="Veda, Computer..."><button onclick="srch()">SEARCH</button><p id="a2"></p></div>
+<div class="card"><h2>➗ CALCULATOR V2 - 100% Thik</h2><input id="c1" placeholder="Ex: 25*4, 100+50, 500-20%"><div><button onclick="addCalc('7')">7</button><button onclick="addCalc('8')">8</button><button onclick="addCalc('9')">9</button><button class="o" onclick="addCalc('+')">+</button></div><div><button onclick="addCalc('4')">4</button><button onclick="addCalc('5')">5</button><button onclick="addCalc('6')">6</button><button class="o" onclick="addCalc('-')">-</button></div><div><button onclick="addCalc('1')">1</button><button onclick="addCalc('2')">2</button><button onclick="addCalc('3')">3</button><button class="o" onclick="addCalc('*')">x</button></div><div><button onclick="addCalc('0')">0</button><button onclick="addCalc('.')">.</button><button onclick="clrCalc()">C</button><button class="o" onclick="addCalc('/')">/</button></div><button class="g" onclick="calc()" style="width:95%">= HISAB KARA</button><p id="c2" style="font-size:22px;font-weight:bold"></p><p id="c3"></p></div>
 
 <div class="card"><h2>🎯 QUIZ</h2><p id="qq"></p><div id="oo"></div><p>Score: <b id="sc">0</b></p></div>
-
-<div class="card"><h2>➗ CALCULATOR</h2><input id="c1" placeholder="2+3*4"><button onclick="calc()">HISAB</button><p id="c2"></p></div>
 
 <div class="card"><h2>🏪 DUKAN HISAB</h2><input id="d1" placeholder="Jinis"><input id="d2" type="number" placeholder="Dama"><button onclick="sale()">+ BIKRI</button><div id="dl"></div><h3>Total: Rs <span id="dt">0</span></h3></div>
 
 <div class="card"><h2>📝 NOTES</h2><input id="n1" placeholder="Kichi lekha"><button onclick="note()">SAVE</button><div id="nl"></div></div>
-
-<div class="card"><h2>🏆 CERTIFICATE</h2><input id="cn" placeholder="Tuma Nama"><button onclick="cert()">CERTIFICATE</button><div id="cb" style="display:none;border:3px solid gold;padding:12px;text-align:center;background:#fffbe6"><h2>🏆 KPDH AI</h2><h3 id="co"></h3><p>Points: <b id="cp"></b></p></div></div>
 
 <div class="card" style="text-align:center"><h3>🙏 Jay Jagannath!</h3><p>KPDH - Karunakar Pradhan Development Hub</p></div>
 
 <script>
 let pts=0;
 function up(){document.getElementById('pts').innerText=pts}
-function ask(){let q=document.getElementById('q1').value.toLowerCase();let a='Bahut bhala prashna! Practice karile sabu sahaj heba!';if(q.includes('newton'))a='Newton: F = m x a. Prati kriyara pratikriya achi.';if(q.includes('photo'))a='Photosynthesis: Gacha Surya + Pani + CO2 = Khadya + Oxygen.';if(q.includes('veda'))a='Veda 4 ta: Rig, Yajur, Sama, Atharva.';if(q.includes('mu kie')||q.includes('nama'))a='Tume Karunakar Hazra - Founder + Teacher!';document.getElementById('a1').innerText='🧠 '+a;pts=pts+5;up()}
-function srch(){let q=document.getElementById('q2').value.toLowerCase();let o='Brain re pacharantu!';if(q.includes('newton'))o='Newton - F=m*a';if(q.includes('computer'))o='Computer - Input -> Process -> Output';if(q.includes('veda'))o='Veda - 4 ta Veda';document.getElementById('a2').innerText=o}
-let quiz=[{q:'Pani ra formula kan?',o:['H2O','CO2','O2'],a:0},{q:'2+3*4 = ?',o:['14','20','10'],a:0},{q:'Veda pratham kan?',o:['Rigveda','Sama','Yajur'],a:0}];let qi=0,score=0;
-function showQ(){let c=quiz[qi];if(!c){document.getElementById('qq').innerText='Quiz Sari gala!';return}document.getElementById('qq').innerText='Q: '+c.q;document.getElementById('oo').innerHTML=c.o.map((x,i)=>'<button onclick="chk('+i+')">'+x+'</button>').join(' ')}
-function chk(i){if(i==quiz[qi].a){score++;pts=pts+20;alert('✅ Thik! +20')}else{alert('❌ Bhul! Try Again')}document.getElementById('sc').innerText=score;qi++;up();showQ()}
-function calc(){try{document.getElementById('c2').innerText='= '+eval(document.getElementById('c1').value)}catch(e){document.getElementById('c2').innerText='Bhula Hisab!'}}
-let tot=0;function sale(){let n=document.getElementById('d1').value;let p=document.getElementById('d2').value;if(!n||!p)return;tot=tot+Number(p);document.getElementById('dl').innerHTML+='<p>'+n+' - Rs '+p+'</p>';document.getElementById('dt').innerText=tot;document.getElementById('d1').value='';document.getElementById('d2').value=''}
-function note(){let n=document.getElementById('n1').value;if(!n)return;document.getElementById('nl').innerHTML+='<p>✅ '+n+'</p>';document.getElementById('n1').value='';pts=pts+5;up()}
-function cert(){let n=document.getElementById('cn').value||'Student';document.getElementById('co').innerText=n;document.getElementById('cp').innerText=pts;document.getElementById('cb').style.display='block'}
+// --- ODIA / BENGALI DIGIT TO ENGLISH ---
+function toEng(s){let m={'୦':'0','୧':'1','୨':'2','୩':'3','୪':'4','୫':'5','୬':'6','୭':'7','୮':'8','୯':'9','০':'0','১':'1','২':'2','৩':'3','৪':'4','৫':'5','৬':'6','৭':'7','৮':'8','৯':'9','x':'*','X':'*','×':'*','÷':'/'};let o='';for(let ch of s){o+=m[ch]||ch}return o}
+function quick(t){document.getElementById('q1').value=t;ask()}
+function ask(){
+let q=toEng(document.getElementById('q1').value.toLowerCase());
+let DB=[
+{k:['newton','newton kan','gati'],a:'🧠 NEWTON 3 LAWS:\n1. Gati rahiba - Jaha achi sei rahiba.\n2. F = m x a - Bal = Bara x Twaran.\n3. Prati kriyara pratikriya achi.\nUdharan: Ball marile ball agaku jae, Rocket uparaku jae.'},
+{k:['photo','photosynthesis','gacha','prakash'],a:'🌿 PHOTOSYNTHESIS:\nGacha: Surya Aloka + Pani + CO2 = Khadya (Glucose) + Oxygen.\nFormula: 6CO2 + 6H2O + Light = C6H12O6 + 6O2\nAme Oxygen pai gacha darkar!'},
+{k:['veda','bed','rig'],a:'🕉️ VEDA - 4 ta:\n1. Rigveda - Stuti, 1028 Sukta\n2. Yajurveda - Yajna bidhi\n3. Samaveda - Gana / Sangeet\n4. Atharvaveda - Chikitsa, Griha\nVeda mane Gyan!'},
+{k:['computer','computer kan','cpu'],a:'💻 COMPUTER:\nInput -> Process -> Output\nCPU = Mastiska, RAM = Samayika mane, Hard Disk = Sthayi mane.\nParts: Monitor, Keyboard, Mouse, CPU, Printer.\nComputer 0 aau 1 re kaam kare - Binary.'},
+{k:['business','byabsa','dukan','profit','labha'],a:'💰 BUSINESS FORMULA:\nProfit = Bikri - Kharacha\nLoss = Kharacha > Bikri\nRule: 50% Kharacha + 30% Ichha + 20% Banchao\nCustomer khusi = Business badhiba!'},
+{k:['math','ganita','bhag','guna'],a:'➗ GANITA:\nJoga +, Biyoga -, Gunana x, Bhag /\nPercentage = (Bhag / Mota) x 100\nUdharan: 20% of 500 = 100'},
+{k:['english','ingraji'],a:'🇬🇧 ENGLISH DAILY:\nI am - Mu, You are - Tume, He is - Se\nDaily 5 sabda sikha: Water-Pani, Food-Khadya, Sun-Surya, Book-Bahi, Teacher-Sikhyaka'},
+{k:['science','bigyan'],a:'🔬 SCIENCE:\nPani = H2O, Oxygen = O2, Carbon Dioxide = CO2\nPruthibi Surya charipate ghure - 365 dina.\nChandra Pruthibi charipate ghure - 27 dina.'},
+{k:['farming','chasa','dhana'],a:'🌾 FARMING:\nDhana: Mati bhala + Pani thik + 120 dina = Amala\nAlu: Thanda dina re bhala, 90 dina\nPiaja: Pani kama darkar'},
+{k:['health','swasthya','jwara'],a:'💪 HEALTH:\nSakala: Pani pia, 30 min chala\nKhadya: Saka adhika, Tel kama\nNidra: 7-8 ghanta\nJwara hele: Pani adhika pia, Doctor ku dekha'},
+{k:['odisha','orissa','jagannath'],a:'🙏 ODISHA:\nRajdhani: Bhubaneswar\nPuri Jagannath Mandir - Char Dham ru 1\nKonark Surya Mandir - UNESCO\nBhasa: Odia, Utsav: Rath Yatra'},
+{k:['india','bharat'],a:'🇮🇳 INDIA:\nRajdhani: New Delhi\nJatiya Pashu: Bagha, Jatiya Pakshi: Mayura\n15 Aug 1947 Swadhinata'},
+{k:['mobile','phone'],a:'📱 MOBILE:\nBattery banchaba: Brightness kama, Data banda\nHang hele: Restart kara, Storage khali kara'},
+{k:['tume','kie','nama','karunakar'],a:'👑 Tume Karunakar Hazra!\nFounder - KPDH AI\nDeveloper + Teacher + Businessman\nBalighai, Odisha ru!'},
+{k:['motivat','safal','har'],a:'💪 MOTIVATION:\nHariba ni! Daily 1% badhile 1 barsa pare 37 guna agaku jiba!\nAji 1 ghanta padha = Kalira safalata!'},
+{k:['yoga'],a:'🧘 YOGA:\nSukhasana 2 min + Lamba Nishwas 5 thara + Om 11 thara\nSakala Yoga = Sara dina sakti!'}
+];
+let found='❌ Mu e bisayare sikhuchi.\nTry kara: Newton, Photosynthesis, Veda, Computer, Business, Odisha, Health, Farming, English, Science';
+for(let d of DB){for(let kw of d.k){if(q.includes(kw)){found=d.a;break}}}
+let box=document.getElementById('a1');box.style.display='block';box.innerText=found;pts+=5;up();
+}
+function addCalc(v){document.getElementById('c1').value+=v}
+function clrCalc(){document.getElementById('c1').value='';document.getElementById('c2').innerText='';document.getElementById('c3').innerText=''}
+function calc(){
+let raw=document.getElementById('c1').value;
+if(!raw){document.getElementById('c2').innerText='Pahale sankhya lekha!';return}
+let s=toEng(raw).replace(/\s/g,'').replace(/%/g,'/100*');
+// 500-20% type: 500-20/100*500 handle
+if(s.includes('-')&&raw.includes('%')){let parts=raw.split('-');let base=Number(toEng(parts[0]));let per=Number(toEng(parts[1].replace('%','')));let res=base - (base*per/100);document.getElementById('c2').innerText='= '+res;document.getElementById('c3').innerText=base+' - '+per+'% = '+res+' | Discount: '+(base*per/100);return}
+try{let res=eval(s);if(res==Infinity||isNaN(res))throw 'e';document.getElementById('c2').innerText='= '+res;document.getElementById('c3').innerText=raw+' = '+res;pts+=2;up()}catch(e){document.getElementById('c2').innerText='❌ Bhul Hisab! Ex: 25*4 lekha';document.getElementById('c3').innerText='Tip: x jagare * dia, ÷ jagare / dia'}
+}
+let quiz=[{q:'Pani ra formula kan?',o:['H2O','CO2','O2'],a:0},{q:'2+3*4 = ?',o:['14','20','10'],a:0},{q:'Veda pratham kan?',o:['Rigveda','Sama','Yajur'],a:0},{q:'F = ?',o:['m*a','m/a','m+a'],a:0},{q:'Odisha Rajdhani?',o:['Bhubaneswar','Cuttack','Puri'],a:0}];let qi=0,score=0;
+function showQ(){let c=quiz[qi];if(!c){document.getElementById('qq').innerText='🎉 Quiz Sari gala! Score: '+score;return}document.getElementById('qq').innerText='Q: '+c.q;document.getElementById('oo').innerHTML=c.o.map((x,i)=>'<button onclick="chk('+i+')">'+x+'</button>').join(' ')}
+function chk(i){if(i==quiz[qi].a){score++;pts+=20;alert('✅ Thik! +20')}else{alert('❌ Bhul!')}document.getElementById('sc').innerText=score;qi++;up();showQ()}
+let tot=0;function sale(){let n=document.getElementById('d1').value;let p=Number(toEng(document.getElementById('d2').value));if(!n||!p)return;tot+=p;document.getElementById('dl').innerHTML+='<p>'+n+' - Rs '+p+'</p>';document.getElementById('dt').innerText=tot;document.getElementById('d1').value='';document.getElementById('d2').value=''}
+function note(){let n=document.getElementById('n1').value;if(!n)return;document.getElementById('nl').innerHTML+='<p>✅ '+n+'</p>';document.getElementById('n1').value='';pts+=5;up()}
 showQ();up();
 </script></body></html>
