@@ -1,61 +1,262 @@
-<!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>KPDH BOOSTER CODING 1-12</title>
-<style>*{box-sizing:border-box}body{font-family:Arial;background:linear-gradient(180deg,#0f0f1a,#1a0033,#4a00e0);margin:0;padding:10px;color:#fff}header{background:linear-gradient(135deg,#6a1b9a,#ff6f00);padding:18px;border-radius:20px;text-align:center;border:2px solid gold}.logo{width:90px;height:90px;border-radius:50%;border:4px solid gold;object-fit:cover}.card{background:#fff;color:#111;padding:16px;border-radius:20px;margin:12px 0;box-shadow:0 8px 20px #0005}button{background:linear-gradient(135deg,#6a1b9a,#ff6f00);color:#fff;border:0;padding:12px 16px;border-radius:12px;margin:4px;font-size:15px;font-weight:bold}button:active{transform:scale(.95)}.o{background:linear-gradient(135deg,#ff6f00,#ffcc00)}.g{background:linear-gradient(135deg,#00c853,#00e676)}.b{background:linear-gradient(135deg,#1565c0,#00b0ff)}.sel{border:3px solid #6a1b9a;background:#f3e5f5}input,select{width:92%;padding:12px;margin:5px 0;border-radius:12px;border:2px solid #ddd;font-size:16px}.codeBox{background:#111;color:#0f0;padding:14px;border-radius:12px;font-family:monospace;font-size:15px;min-height:100px}.ans{background:#fffbe6;padding:12px;border-radius:12px;border-left:5px solid gold}.bar{height:14px;background:#ddd;border-radius:10px;overflow:hidden}.fill{height:100%;background:linear-gradient(90deg,#00e676,#ffcc00);width:0%}.classBtn{width:52px;height:52px;font-size:18px;border-radius:14px}</style></head>
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#6a1b9a">
+<title>KPDH AI APP</title>
+<style>
+*{box-sizing:border-box}
+body{font-family:Arial;background:linear-gradient(180deg,#0f0f1a,#4a00e0);margin:0;padding:0;color:#fff;padding-bottom:90px}
+.top{background:linear-gradient(135deg,#6a1b9a,#ff6f00);padding:18px 14px;text-align:center;position:sticky;top:0;z-index:10}
+.logo{width:76px;height:76px;border-radius:50%;border:4px solid #fff;object-fit:cover}
+.card{background:#fff;color:#111;padding:14px;border-radius:20px;margin:12px;box-shadow:0 8px 20px #0005}
+button{background:linear-gradient(135deg,#6a1b9a,#ff6f00);color:#fff;border:0;padding:12px 14px;border-radius:12px;margin:4px;font-size:15px;font-weight:bold}
+button:active{transform:scale(.95)}
+.o{background:linear-gradient(135deg,#ff6f00,#ffcc00)}
+.g{background:linear-gradient(135deg,#00c853,#00e676)}
+.b{background:linear-gradient(135deg,#1565c0,#00b0ff)}
+input{width:100%;padding:13px;border-radius:14px;border:2px solid #ddd;font-size:16px}
+.chatBox{height:280px;overflow-y:auto;background:#f5f0ff;padding:10px;border-radius:14px}
+.msg{padding:9px 12px;border-radius:14px;margin:6px 0;max-width:88%;font-size:15px;white-space:pre-wrap}
+.me{background:#6a1b9a;color:#fff;margin-left:auto}
+.ai{background:#fff;border:1px solid #ddd}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#111;display:flex;justify-content:space-around;padding:10px 0;z-index:20}
+.nav button{background:none;font-size:22px;padding:6px}
+.nav small{display:block;font-size:10px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.gcard{background:#f3e5f5;padding:14px;border-radius:14px;text-align:center;font-size:28px}
+.gcard small{display:block;font-size:11px;color:#333}
+.codeBox{background:#111;color:#0f0;padding:12px;border-radius:12px;font-family:monospace;white-space:pre-wrap}
+</style>
+</head>
 <body>
-<header><img src="logo.jpg" class="logo" onerror="this.src='https://via.placeholder.com/90?text=KPDH'"><h1>🚀 KPDH BOOSTER</h1><p>Class 1 ru 12 - ONLY CODING!</p><p>⭐ Points: <b id="pts">0</b> | 📚 Class: <b id="curClass">1</b> | 🏆 Level: <b id="lvl">Beginner</b></p><div class="bar" style="background:#ffffff44"><div class="fill" id="prog"></div></div></header>
 
-<div class="card"><h2>📚 TUMA CLASS BACHAU</h2><div id="classBtns" style="display:grid;grid-template-columns:repeat(6,1fr);gap:6px"></div><p id="classInfo" class="ans"></p></div>
+<div class="top">
+<img src="logo.jpg" class="logo" onerror="this.src='https://via.placeholder.com/76?text=KPDH'">
+<h2 style="margin:6px 0">🤖 KPDH AI APP</h2>
+<p style="margin:0;font-size:13px">Real Intelligence • Class 1-12 • Odia + English</p>
+<p style="margin:6px 0">⭐ <b id="pts">0</b> | 🏆 <b id="lvl">Beginner</b></p>
+<button id="installBtn" style="background:#fff;color:#6a1b9a;display:none">📱 APP INSTALL KARA</button>
+</div>
 
-<div class="card"><h2>📖 <span id="lessonTitle">Class 1 - Lesson</span></h2><div class="codeBox" id="lessonCode"></div><p id="lessonText"></p><button class="g" onclick="startLessonGame()">🎮 LESSON GAME KHELA</button><div id="lessonGame"></div><p id="lessonOut"></p></div>
+<div id="page-home">
+<div class="card">
+<h3>🤖 KPDH AI - Pachara, Mu Kahibi!</h3>
+<div class="chatBox" id="chat">
+<div class="msg ai">🙏 Namaskar! Mu KPDH AI!
+Tume Pachara:
+• Calculator baneiba?
+• Class 5 coding?
+• Dhana chasa?
+• Gita kahiba?</div>
+</div>
+<div style="display:flex;gap:6px;margin-top:8px">
+<input id="q" placeholder="Ethare lekha... Ex: Class 5 coding">
+<button class="g" onclick="askAI()">➤</button>
+</div>
+<p>
+<button onclick="quickAsk('Calculator kemiti baneiba?')">🧮 Calculator</button>
+<button onclick="quickAsk('Class 10 coding')">📚 Class 10</button>
+<button onclick="quickAsk('Dhana chasa')">🌾 Chasa</button>
+<button onclick="quickAsk('Gita')">📖 Gita</button>
+<button onclick="quickAsk('Veda')">🕉️ Veda</button>
+<button onclick="quickAsk('Physics')">⚛️ Physics</button>
+</p>
+</div>
 
-<div class="card"><h2>💻 BOOSTER CODING CHALLENGE</h2><p>Challenge: <b id="chalTitle"></b> | Time: <b id="chalTime">60</b> sec</p><div class="codeBox" id="chalCode">-- Tuma Code --</div><p>Code Block Bachau - Kramare Dabaa:</p><div id="chalBlocks"></div><button class="g" onclick="runChallenge()" style="width:95%;font-size:18px">▶️ CODE CHALAU!</button><p id="chalOut" class="ans" style="display:none"></p><button class="o" onclick="nextChallenge()">⏭️ NEXT CHALLENGE</button></div>
+<div class="card">
+<h3>🚀 Booster Game - Class 1-12</h3>
+<div class="grid">
+<div class="gcard" onclick="openClass(1)">💻<small>Class 1</small></div>
+<div class="gcard" onclick="openClass(5)">📚<small>Class 5</small></div>
+<div class="gcard" onclick="openClass(10)">🧮<small>Class 10</small></div>
+<div class="gcard" onclick="openClass(12)">🏆<small>Class 12</small></div>
+<div class="gcard" onclick="showPage('game')">🚜<small>Farm Game</small></div>
+<div class="gcard" onclick="showPage('game')">✂️<small>Tailor</small></div>
+</div>
+</div>
 
-<div class="card"><h2>⚡ SPEED CODING - Typing Game</h2><p>Code ku Jaldi Lekha!</p><div class="codeBox" id="typeCode">print("Namaskar")</div><input id="typeIn" placeholder="Ethi Code lekha"><button class="b" onclick="checkTyping()">✅ CHECK</button><p id="typeOut"></p><button onclick="newType()">🔄 NUA CODE</button></div>
+<div class="card">
+<h3>🧮 Calculator</h3>
+<input id="calc" placeholder="25+25*2">
+<button class="g" onclick="doCalc()" style="width:100%">= ANSWER</button>
+<p id="calcOut" style="font-size:22px;text-align:center"></p>
+<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px">
+<button onclick="addCalc('7')">7</button><button onclick="addCalc('8')">8</button><button onclick="addCalc('9')">9</button><button class="o" onclick="addCalc('+')">+</button>
+<button onclick="addCalc('4')">4</button><button onclick="addCalc('5')">5</button><button onclick="addCalc('6')">6</button><button class="o" onclick="addCalc('-')">-</button>
+<button onclick="addCalc('1')">1</button><button onclick="addCalc('2')">2</button><button onclick="addCalc('3')">3</button><button class="o" onclick="addCalc('*')">×</button>
+<button onclick="addCalc('0')">0</button><button onclick="addCalc('.')">.</button><button onclick="clearCalc()">C</button><button class="o" onclick="addCalc('/')">÷</button>
+</div>
+</div>
+</div>
 
-<div class="card"><h2>🧠 DEBUG GAME - Bhul Khoja!</h2><p>Code re Bhul Achhi - Khoja!</p><div class="codeBox" id="debugCode"></div><div id="debugOpt"></div><p id="debugOut"></p></div>
+<div id="page-game" style="display:none">
+<div class="card">
+<h3>🎮 Game Center - Farm</h3>
+<p>Tool: <button onclick="setT('dig')">⛏️ Khola</button><button class="g" onclick="setT('sow')">🌱 Bua</button><button class="b" onclick="setT('water')">💧 Pani</button><button class="o" onclick="setT('harvest')">🌾 Kata</button></p>
+<div id="farm" style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px"></div>
+<p>Amala: <b id="harv">0</b> | Points: <b id="pts2">0</b></p>
+<button class="o" onclick="sell()">💰 BIKA</button>
+<p id="gameOut"></p>
+</div>
+<div class="card">
+<h3>✂️ Tailor Challenge</h3>
+<p><button onclick="tailorStep('mapa')">1. 📏 MAPA</button><button onclick="tailorStep('kata')">2. ✂️ KATA</button><button onclick="tailorStep('silaai')">3. 🧵 SILAAI</button><button onclick="tailorStep('press')">4. ♨️ PRESS</button></p>
+<p id="tailorOut"></p>
+</div>
+</div>
 
-<div class="card"><h2>🏆 BOOSTER LEADERBOARD + CERTIFICATE</h2><input id="cn" placeholder="Tuma Nama"><input id="school" placeholder="School Nama"><button onclick="addLeader()">🏆 Leaderboard</button><button onclick="makeCert()">📜 Certificate</button><div id="lb"></div><div id="cb" style="display:none;border:3px solid gold;padding:14px;text-align:center;background:#fffbe6;border-radius:12px"><h2>🏆 KPDH BOOSTER</h2><p>CODING CHAMPION - CLASS <span id="certClass"></span></p><h3 id="co"></h3><p id="certSchool"></p><p>Points: <b id="cp"></b> | Level: <b id="cl"></b></p><p>⭐⭐⭐⭐⭐</p></div></div>
+<div id="page-learn" style="display:none">
+<div class="card">
+<h3>📚 Class 1-12 Coding</h3>
+<p id="learnText">Class Bachau - Home ru Class Button Dabaa!</p>
+<div class="codeBox" id="learnCode">print("Namaskar")</div>
+<button class="g" onclick="learnQuiz()">🎮 Quiz</button>
+<div id="learnQuiz"></div>
+<p id="learnOut"></p>
+</div>
+</div>
 
-<div class="card" style="text-align:center;background:linear-gradient(135deg,#6a1b9a,#ff6f00);color:#fff"><h2>🚀 Booster = Future Coder!</h2><p>Class 1 ru Coding - Class 12 re Job!</p><p>🙏 Jay Jagannath!</p></div>
+<div id="page-profile" style="display:none">
+<div class="card" style="text-align:center">
+<h3>👤 Tuma Profile</h3>
+<input id="myName" placeholder="Tuma Nama">
+<button onclick="saveName()">💾 Save</button>
+<h2 id="showName">Student</h2>
+<p>Points: <b id="pts3">0</b></p>
+<button onclick="shareApp()">📤 App Share Kara</button>
+<button onclick="clearData()">🗑️ Data Saafa</button>
+</div>
+<div class="card" style="text-align:center;background:linear-gradient(135deg,#6a1b9a,#ff6f00);color:#fff">
+<h3>🙏 Jay Jagannath!</h3>
+<p>KPDH AI - Tuma Sathi!</p>
+</div>
+</div>
+
+<div class="nav">
+<button onclick="showPage('home')">🏠<small>Home</small></button>
+<button onclick="showPage('game')">🎮<small>Game</small></button>
+<button onclick="showPage('learn')">📚<small>Learn</small></button>
+<button onclick="showPage('profile')">👤<small>Profile</small></button>
+</div>
 
 <script>
-let pts=0,curClass=1;
-let CLASSES={
-1:{name:'Computer ku Chinha',code:'// Class 1\nprint("Mu KPDH Student")\n// Computer = Friend!',text:'💻 Class 1: Computer kan? Mouse, Keyboard, Monitor. Computer ku Friend bhabiba! print() mane Lekhiba!',game:{q:'Computer ra Friend kie?',o:['Mouse','Gacha','Pani'],a:0}},
-2:{name:'Mouse + Keyboard',code:'// Class 2\nprint("Namaskar")\nprint("Mu Class 2")',text:'⌨️ Class 2: Keyboard re Akshara, Mouse re Click. 2 line Code lekhiba sikha!',game:{q:'print("Hi") kan kariba?',o:['Hi Lekhiba','Gaan','Khela'],a:0}},
-3:{name:'Number + Joga',code:'// Class 3\na = 5\nb = 5\nprint(a + b)  // 10',text:'➗ Class 3: Number sikha! a=5, b=5, a+b=10. Calculator jemiti!',game:{q:'5 + 5 = ?',o:['10','55','5'],a:0}},
-4:{name:'Variable - Dabba',code:'// Class 4\nnama = "Raju"\nprint(nama)\n// nama = Dabba, Raju = Jinis!',text:'📦 Class 4: Variable = Dabba! Dabba re Jinis rakhiba. nama dabba re Raju!',game:{q:'Variable mane kan?',o:['Dabba','Gacha','Pani'],a:0}},
-5:{name:'If - Jadi',code:'// Class 5\nif (Marks > 90):\n  print("Champion!")',text:'🤔 Class 5: if mane JADI! Jadi Marks 90 ru adhika, Champion!',game:{q:'Jadi Marks 95 hele kan?',o:['Champion','Fail','Kichhi nuhen'],a:0}},
-6:{name:'Loop - Barambar',code:'// Class 6\nfor i in 1 to 3:\n  print("KPDH")',text:'🔁 Class 6: Loop = Barambar! Eka kaam 3 thara - KPDH, KPDH, KPDH!',game:{q:'Loop mane kan?',o:['Barambar','Thare','Banda'],a:0}},
-7:{name:'HTML - Website',code:'<!-- Class 7 -->\n<h1>Mu Coder</h1>\n<p>Namaskar!</p>',text:'🌐 Class 7: HTML re Website! <h1> = Bada Lekha, <p> = Chhota Lekha!',game:{q:'<h1> kan?',o:['Bada Lekha','Photo','Gaan'],a:0}},
-8:{name:'CSS - Rang',code:'/* Class 8 */\nh1 {\n  color: red;\n  font-size: 30px;\n}',text:'🎨 Class 8: CSS = Rang + Sajani! Website ku Sundar kara!',game:{q:'CSS kan kare?',o:['Rang + Sajani','Gaan','Khela'],a:0}},
-9:{name:'JavaScript - Jibanta',code:'// Class 9\nfunction namaskar(){\n  alert("Namaskar!");\n}',text:'⚡ Class 9: JavaScript = Website ku Jibanta kara! Button dabale kaam heba!',game:{q:'Button dabale kan heba?',o:['Kaam Heba','Kichhi nuhen','Banda'],a:0}},
-10:{name:'Calculator App',code:'// Class 10\na = 25\nb = 25\nans = a + b\nprint(ans)  // 50',text:'🧮 Class 10: Pura Calculator Baneiba! a+b, a-b, a*b - Sabu!',game:{q:'25+25 = ?',o:['50','255','25'],a:0}},
-11:{name:'Python + Game',code:'# Class 11\nscore = 0\nif (Answer == Thik):\n  score = score + 10\nprint(score)',text:'🎮 Class 11: Python re Game! Score badhiba, Level badhiba!',game:{q:'Score badhiba kemiti?',o:['Thik Answer','Bhul','Kichhi nuhen'],a:0}},
-12:{name:'Full Project - Job Ready',code:'// Class 12 - Final Project\nApp = Website + Game + AI\nprint("Mu Job Ready!")',text:'🏆 Class 12: Pura App Baneiba! Website + Game + AI = Job Ready! Tume Coder!',game:{q:'Class 12 pare tume kan?',o:['Job Ready Coder','Chhota','Kichhi nuhen'],a:0}}
+let pts=parseInt(localStorage.getItem('kpdh_pts')||0);
+let farmTool='dig',farm=Array(8).fill('🟫'),harv=0,curClass=1,tailorDone=[];
+function up(){
+document.getElementById('pts').innerText=pts;
+document.getElementById('pts2').innerText=pts;
+document.getElementById('pts3').innerText=pts;
+document.getElementById('lvl').innerText=pts<100?'Beginner':pts<300?'Coder':pts<600?'Pro':'🏆 Champion';
+localStorage.setItem('kpdh_pts',pts);
+}
+function showPage(p){
+['home','game','learn','profile'].forEach(function(x){
+document.getElementById('page-'+x).style.display=x==p?'block':'none';
+});
+}
+function aiAnswer(q){
+q=q.toLowerCase();
+if(q.indexOf('calculator')>-1||q.indexOf('calc')>-1) return '🧮 Calculator Baneiba:\n\nCode:\na = 25\nb = 25\nans = a + b\nprint(ans)\n\nOutput: 50\n\nCalculator Tab re Test kara!';
+if(q.indexOf('class 1')>-1) return '📚 Class 1: Computer = Friend!\nCode: print("Namaskar")';
+if(q.indexOf('class 5')>-1) return '📚 Class 5: if = JADI!\nCode:\nif (Marks > 90):\n  print("Champion!")';
+if(q.indexOf('class 10')>-1) return '📚 Class 10: Calculator App!\na=25, b=25, ans=a+b=50\nTume Pura App Baneipariba!';
+if(q.indexOf('class 12')>-1) return '🏆 Class 12: Tume Job Ready!\nApp = Website + Game + AI';
+if(q.indexOf('dhana')>-1||q.indexOf('chasa')>-1) return '🌾 Dhana Chasa:\n1. Mati Khola\n2. Bihan Bua\n3. Pani Dia\n4. 120 Dina apekhya\n5. Amala Kata!';
+if(q.indexOf('veda')>-1) return '🕉️ Veda = 4 ta:\n1. Rig Veda\n2. Sama Veda\n3. Yajur Veda\n4. Atharva Veda';
+if(q.indexOf('physics')>-1) return '⚛️ Physics: Newton kahile - Gati ra 3 Niyama!\nF = m x a\nBal = Bhaar x Twaran!';
+if(q.indexOf('gita')>-1) return '📖 Gita:\nKarmanye Vadhikaraste\nKaam kara, Phala ra Chinta kara nahin!';
+if(q.indexOf('namaskar')>-1||q.indexOf('hi')>-1||q.indexOf('hello')>-1) return '🙏 Namaskar! Mu KPDH AI! Tume kemiti achha? Pachara - Coding, Chasa, Gita!';
+if(q.indexOf('tuma nama')>-1||q.indexOf('tom')>-1) return 'Mu KPDH AI! Karunakar Hazra nka App re achhi!';
+return '🤖 Mu Bujhili: "'+q+'"\n\nAau Thare Pachara:\n• Calculator baneiba?\n• Class 5 coding?\n• Dhana chasa?\n• Veda / Physics / Gita?';
+}
+function askAI(){
+let q=document.getElementById('q').value.trim();
+if(!q) return;
+addMsg(q,'me');
+let a=aiAnswer(q);
+setTimeout(function(){addMsg(a,'ai')},300);
+document.getElementById('q').value='';
+pts+=5;up();
+}
+function quickAsk(t){document.getElementById('q').value=t;askAI()}
+function addMsg(t,c){
+let d=document.createElement('div');
+d.className='msg '+c;d.innerText=t;
+document.getElementById('chat').appendChild(d);
+document.getElementById('chat').scrollTop=9999;
+}
+function addCalc(v){document.getElementById('calc').value+=v}
+function clearCalc(){document.getElementById('calc').value='';document.getElementById('calcOut').innerText=''}
+function doCalc(){
+try{
+let v=document.getElementById('calc').value;
+let r=eval(v);
+document.getElementById('calcOut').innerText=v+' = '+r+' ✅';
+pts+=5;up();
+}catch(e){document.getElementById('calcOut').innerText='❌ Bhul! Ex: 25+25'}
+}
+function setT(t){farmTool=t}
+function renderFarm(){
+document.getElementById('farm').innerHTML=farm.map(function(s,i){
+return '<button style="font-size:28px;padding:12px;border-radius:10px" onclick="clickFarm('+i+')">'+s+'</button>';
+}).join('');
+}
+function clickFarm(i){
+if(farmTool=='dig'&&farm[i]=='🟫') farm[i]='🕳️';
+else if(farmTool=='sow'&&farm[i]=='🕳️') farm[i]='🌱';
+else if(farmTool=='water'&&farm[i]=='🌱') farm[i]='🌾';
+else if(farmTool=='harvest'&&farm[i]=='🌾'){farm[i]='🟫';harv++;pts+=20;document.getElementById('harv').innerText=harv}
+renderFarm();up();
+}
+function sell(){
+if(harv==0) return alert('Pahale Amala Kata!');
+pts+=harv*10;alert('💰 Bikri! +'+(harv*10)+' Points!');
+harv=0;document.getElementById('harv').innerText=0;up();
+}
+function tailorStep(s){
+let order=['mapa','kata','silaai','press'];
+if(order[tailorDone.length]!=s) return alert('Kramare kara! Pahale: '+order[tailorDone.length]);
+tailorDone.push(s);
+document.getElementById('tailorOut').innerText='✅ '+tailorDone.length+'/4 Sari gala!';
+pts+=20;
+if(tailorDone.length==4){document.getElementById('tailorOut').innerText='🏆 SHIRT READY! +100!';pts+=100;tailorDone=[]}
+up();
+}
+let LESSONS={1:'print("Namaskar")\n# Computer = Friend!',5:'if (Marks > 90):\n  print("Champion!")',10:'a = 25\nb = 25\nprint(a + b) # 50',12:'App = Website + Game + AI\nprint("Job Ready!")'};
+function openClass(c){
+curClass=c;showPage('learn');
+document.getElementById('learnText').innerText='📚 Class '+c+' Lesson';
+document.getElementById('learnCode').innerText=LESSONS[c]||'print("Class '+c+' Coding")';
+document.getElementById('learnQuiz').innerHTML='';
+document.getElementById('learnOut').innerText='';
+}
+function learnQuiz(){
+document.getElementById('learnQuiz').innerHTML='<p>Quiz: 25+25 = ?</p><button onclick="quizAns(50)">50</button><button onclick="quizAns(25)">25</button>';
+}
+function quizAns(v){
+document.getElementById('learnOut').innerText=v==50?'✅ Thik! +30':'❌ Bhul!';
+if(v==50){pts+=30;up()}
+}
+function saveName(){
+let n=document.getElementById('myName').value||'Student';
+localStorage.setItem('kpdh_name',n);
+document.getElementById('showName').innerText=n;
+}
+function shareApp(){
+if(navigator.share) navigator.share({title:'KPDH AI',text:'KPDH AI App',url:location.href});
+else prompt('Link Copy Kara:',location.href);
+}
+function clearData(){localStorage.clear();pts=0;up();alert('Data Saafa!')}
+document.getElementById('showName').innerText=localStorage.getItem('kpdh_name')||'Student';
+let deferredPrompt=null;
+window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferredPrompt=e;document.getElementById('installBtn').style.display='inline-block'});
+document.getElementById('installBtn').onclick=function(){
+if(deferredPrompt){deferredPrompt.prompt()}
+else alert('Chrome 3 Dot > Add to Home Screen dabaa!');
 };
-let CHALLENGES=[
-{title:'Class 1-3: Hello Baneiba',blocks:[{t:'print("Namaskar")',c:'print'},{t:'print("Mu Coder")',c:'print2'}],answer:['print','print2'],out:'Namaskar\nMu Coder\n✅ Hello App Banigala!'},
-{title:'Class 4-6: Joga Calculator',blocks:[{t:'a = 10',c:'a'},{t:'b = 20',c:'b'},{t:'ans = a + b',c:'add'},{t:'print(ans)',c:'show'}],answer:['a','b','add','show'],out:'10 + 20 = 30\n✅ Calculator Banigala!'},
-{title:'Class 7-9: Website Baneiba',blocks:[{t:'<h1>Mu Coder</h1>',c:'h1'},{t:'<p>Namaskar!</p>',c:'p'},{t:'<button>Click</button>',c:'btn'}],answer:['h1','p','btn'],out:'<h1>Mu Coder</h1>\n✅ Website Banigala!'},
-{title:'Class 10-12: Game Score',blocks:[{t:'score = 0',c:'s'},{t:'score = score + 10',c:'add'},{t:'print(score)',c:'show'}],answer:['s','add','show'],out:'Score: 10\n✅ Game Banigala!'}
-];
-let chalIdx=0,myChal=[];
-function up(){document.getElementById('pts').innerText=pts;document.getElementById('curClass').innerText=curClass;document.getElementById('lvl').innerText=pts<100?'Beginner':pts<300?'Coder':pts<600?'Pro Coder':'🏆 Champion';document.getElementById('prog').style.width=Math.min(pts/6,100)+'%'}
-function renderClasses(){document.getElementById('classBtns').innerHTML='';for(let i=1;i<=12;i++){let b=document.createElement('button');b.className='classBtn'+(i==curClass?' sel':'');b.innerText=i;b.onclick=()=>selectClass(i);document.getElementById('classBtns').appendChild(b)}}
-function selectClass(c){curClass=c;renderClasses();let d=CLASSES[c];document.getElementById('classInfo').innerText='📚 Class '+c+' - '+d.name+' | '+d.text;document.getElementById('lessonTitle').innerText='Class '+c+' - '+d.name;document.getElementById('lessonCode').innerText=d.code;document.getElementById('lessonText').innerText=d.text;document.getElementById('lessonGame').innerHTML='';document.getElementById('lessonOut').innerText=''}
-function startLessonGame(){let g=CLASSES[curClass].game;document.getElementById('lessonGame').innerHTML='<h3>🎮 '+g.q+'</h3>'+g.o.map((o,i)=>'<button onclick="checkLesson('+i+')">'+o+'</button>').join(' ')}
-function checkLesson(i){let g=CLASSES[curClass].game;if(i==g.a){pts+=30;document.getElementById('lessonOut').innerText='✅ Thik! +30 Points! Class '+curClass+' Complete!'}else document.getElementById('lessonOut').innerText='❌ Bhul! Aau thare!';up()}
-function renderChallenge(){let c=CHALLENGES[chalIdx];document.getElementById('chalTitle').innerText=c.title;document.getElementById('chalCode').innerText='-- Tuma Code --';myChal=[];document.getElementById('chalBlocks').innerHTML=c.blocks.map(b=>'<button class="b" onclick="addChal(\''+b.c+'\',\''+b.t.replace(/"/g,'&quot;')+'\')">'+b.t+'</button>').join(' ');document.getElementById('chalOut').style.display='none'}
-function addChal(code,txt){if(myChal.includes(code))return;myChal.push(code);let c=CHALLENGES[chalIdx];document.getElementById('chalCode').innerText=myChal.map((x,i)=>{let b=c.blocks.find(y=>y.c==x);return (i+1)+'. '+b.t}).join('\n')}
-function runChallenge(){let c=CHALLENGES[chalIdx];let b=document.getElementById('chalOut');b.style.display='block';if(JSON.stringify(myChal)==JSON.stringify(c.answer)){b.innerText='🎉 CHALLENGE JITALA!\n\n'+c.out+'\n+100 Points!';pts+=100}else{b.innerText='❌ Kram Bhul! Thik Krama re sajau! Hint: Upara Lesson dekha!'}up()}
-function nextChallenge(){chalIdx=(chalIdx+1)%CHALLENGES.length;renderChallenge()}
-let typeCodes=['print("Namaskar")','a = 10 + 20','<h1>Mu Coder</h1>','if (Marks > 90)','for i in 1 to 5'];let curType=0;
-function newType(){curType=Math.floor(Math.random()*typeCodes.length);document.getElementById('typeCode').innerText=typeCodes[curType];document.getElementById('typeIn').value='';document.getElementById('typeOut').innerText=''}
-function checkTyping(){let v=document.getElementById('typeIn').value.trim();if(v==typeCodes[curType]){pts+=20;document.getElementById('typeOut').innerText='✅ Thik! +20! Tume Speed Coder!';newType()}else document.getElementById('typeOut').innerText='❌ Bhul! Thik: '+typeCodes[curType];up()}
-let debugQs=[{code:'prit("Hi")\n// Bhul kouthi?',o:['prit -> print','Hi -> Hello','Kichhi Bhul Nahin'],a:0},{code:'a = 5 +\n// Bhul kouthi?',o:['+ pare sankhya nahin','a bhul','5 bhul'],a:0},{code:'<h1>Hi</h2>\n// Bhul kouthi?',o:['<h1> ku </h1> heba','Hi bhul','Kichhi nahin'],a:0}];let debugIdx=0;
-function renderDebug(){let d=debugQs[debugIdx];document.getElementById('debugCode').innerText=d.code;document.getElementById('debugOpt').innerHTML=d.o.map((o,i)=>'<button onclick="checkDebug('+i+')">'+o+'</button>').join(' ');document.getElementById('debugOut').innerText=''}
-function checkDebug(i){let d=debugQs[debugIdx];if(i==d.a){pts+=30;document.getElementById('debugOut').innerText='✅ Bhul Dharila! +30! Tume Debugger!'}else document.getElementById('debugOut').innerText='❌ Bhul! Aau thare!';up();setTimeout(()=>{debugIdx=(debugIdx+1)%debugQs.length;renderDebug()},1200)}
-let leaders=[];function addLeader(){let n=document.getElementById('cn').value||'Student';leaders.push({n:n,p:pts,c:curClass});leaders.sort((a,b)=>b.p-a.p);document.getElementById('lb').innerHTML=leaders.map((l,i)=>'<p>'+(i==0?'🥇':i==1?'🥈':'🥉')+' '+l.n+' - Class '+l.c+' - '+l.p+' Pts</p>').join('')}
-function makeCert(){let n=document.getElementById('cn').value||'Student';document.getElementById('co').innerText=n;document.getElementById('certClass').innerText=curClass;document.getElementById('certSchool').innerText=document.getElementById('school').value||'KPDH School';document.getElementById('cp').innerText=pts;document.getElementById('cl').innerText=document.getElementById('lvl').innerText;document.getElementById('cb').style.display='block'}
-renderClasses();selectClass(1);renderChallenge();renderDebug();newType();up();
-</script></body></html>
+renderFarm();up();
+</script>
+</body>
+</html>
