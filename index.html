@@ -48,20 +48,16 @@ th{background:#0f2027;color:#fff}
 </style>
 </head>
 <body>
-
-<!-- JPG COVER PHOTO - ONLINE - 100% ASIBA -->
 <img class="coverImg" src="https://images.unsplash.com/photo-1677442136019-21780ecad995?w=800&q=80&auto=format&fit=crop" alt="KPDH AI 8" loading="eager">
 <div style="background:linear-gradient(135deg,#0f2027,#1565c0);padding:10px;text-align:center"><h2 style="margin:2px 0">🤖 KPDH AI 8</h2><p style="margin:0;color:#FFEB3B;font-weight:bold">Universal AI Research • Innovation • Discovery • Intelligence • Future</p><p style="margin:4px 0;color:#fff;font-size:12px">Mathematics • Physics • Healthcare • Environment • Data • Robotics • Coding • Universe</p></div>
-
 <div class="top">
 <img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?w=200&q=80&auto=format&fit=crop" style="width:80px;height:80px;border-radius:20px;border:4px solid #00E5C0;object-fit:cover" loading="lazy">
-<p style="margin:6px 0;color:#00E5C0;font-weight:bold">KPDH AI 8 • V10.0 • FAST</p>
+<p style="margin:6px 0;color:#00E5C0;font-weight:bold">KPDH AI 8 • V10.1 CORRECT • FAST</p>
 <p style="margin:0;font-size:12px;color:#ccc">Knowledge • Progress • Development • Harmony</p>
 <p style="margin:6px 0">⭐ <b id="pts">0</b> | 💾 Data: <b id="dataCount">0</b> | 🏆 <b id="lvl">Beginner</b> | 📚 Class: <b id="curClass">1</b></p>
 <div class="bar" style="background:#ffffff44"><div class="fill" id="prog"></div></div>
 <button id="installBtn" style="background:#fff;color:#1565c0;display:none;margin-top:6px">📱 APP INSTALL</button>
 </div>
-
 <div class="card" style="background:linear-gradient(135deg,#0f2027,#1565c0);color:#fff;text-align:center">
 <img src="https://images.unsplash.com/photo-1635372722656-389f87a941b7?w=600&q=70&auto=format&fit=crop" style="width:100%;height:120px;object-fit:cover;border-radius:14px" loading="lazy">
 <h2>🧮 SUCCESS FORMULA ⭐</h2>
@@ -70,32 +66,24 @@ th{background:#0f2027;color:#fff}
 <button class="g" onclick="calcBikrant()" style="width:95%;font-size:18px">🧮 SCORE DEKHA!</button>
 <h2 id="bikrantOut">⭐ Score: ?</h2><p id="bikrantMsg">Tuma Score Hisab Kara!</p>
 </div>
-
 <div id="page-home">
 <div class="card"><h3>🔍 Google Search - FIXED!</h3>
-<div style="display:flex;gap:6px"><input id="googleQ" placeholder="Google re Khoja..."><button class="b" onclick="googleSearch()">🔍 Google - Nua Tab</button></div>
+<div style="display:flex;gap:6px"><input id="googleQ" placeholder="Google re Khoja..."><button class="b" onclick="googleSearch()">🔍 Google</button></div>
 <div style="margin-top:8px"><input id="googleQ2" placeholder="App Bhitare Khoja..."><button class="teal" onclick="googleInApp()">🔍 App Bhitare Khoja</button><iframe id="googleFrame" src="" style="width:100%;height:350px;border:2px solid #ddd;border-radius:12px;display:none"></iframe></div>
 <p><button onclick="googleSearch2('Science news')">📰 Science</button><button onclick="googleSearch2('Coding tutorial')">💻 Coding</button><button onclick="googleSearch2('Job 2026')">💼 Job</button></p>
 <p><button class="teal" onclick="showPage('blog')">📝 Blog 1-100</button><button class="o" onclick="showPage('skill')">💪 Skill 1-100</button><button class="pink" onclick="showPage('exam')">📝 Exam</button></p></div>
-
 <div class="card"><h3>🌍 DATA CENTER - LIVE</h3>
 <div class="grid"><div class="statBox">💬<br><b id="sChat">0</b><br><small>Chats</small></div><div class="statBox">📝<br><b id="sNotes">0</b><br><small>Notes</small></div><div class="statBox">🔬<br><b id="sRes">5</b><br><small>Research</small></div><div class="statBox">🌾<br><b id="sHarv">0</b><br><small>Harvest</small></div><div class="statBox">👤<br><b id="sUsers">1</b><br><small>Users</small></div><div class="statBox">⭐<br><b id="sPts">0</b><br><small>Points</small></div></div>
 <p><button class="teal" onclick="showPage('data')">🗄️ DATABASE</button><button class="o" onclick="exportData()">📤 EXPORT</button><button class="b" onclick="backupData()">💾 BACKUP</button></p></div>
-
 <div class="card"><h3>🤖 KPDH AI 8 - Pachara!</h3>
-<div class="chatBox" id="chat"><div class="msg ai">🙏 Namaskar! Mu KPDH AI 8!
-Pachara: Gravity / Black Hole / Veda / Success Formula / Class 10</div></div>
+<div class="chatBox" id="chat"><div class="msg ai">🙏 Namaskar! Mu KPDH AI 8! Pachara: Gravity / Black Hole / Veda / Success Formula / Class 10</div></div>
 <div style="display:flex;gap:6px;margin-top:8px"><input id="q" placeholder="Ask KPDH AI 8..."><button class="g" onclick="askAI()">➤</button></div>
 <p><button onclick="quickAsk('Gravity')">⚛️ Gravity</button><button onclick="quickAsk('Black Hole')">🌑 Black Hole</button><button onclick="quickAsk('25+25*2')">🧮 25+25*2</button><button onclick="quickAsk('Veda')">🕉️ Veda</button><button onclick="quickAsk('Success Formula')">🧮 Success Formula</button></p></div>
-
 <div class="card"><h3>📝 Quick Notes</h3><input id="noteTitle" placeholder="Note Title"><textarea id="noteText" placeholder="Note lekha..."></textarea><button class="g" onclick="saveNote()">💾 NOTE SAVE</button><p id="noteOut"></p></div>
-
 <div class="card"><h3>🧮 Calculator + Typing</h3><input id="calc" placeholder="25+25*2"><button class="g" onclick="doCalc()" style="width:100%">= ANSWER</button><p id="calcOut" style="font-size:22px;text-align:center"></p>
 <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px"><button onclick="addCalc('7')">7</button><button onclick="addCalc('8')">8</button><button onclick="addCalc('9')">9</button><button class="o" onclick="addCalc('+')">+</button><button onclick="addCalc('4')">4</button><button onclick="addCalc('5')">5</button><button onclick="addCalc('6')">6</button><button class="o" onclick="addCalc('-')">-</button><button onclick="addCalc('1')">1</button><button onclick="addCalc('2')">2</button><button onclick="addCalc('3')">3</button><button class="o" onclick="addCalc('*')">×</button><button onclick="addCalc('0')">0</button><button onclick="addCalc('.')">.</button><button onclick="clearCalc()">C</button><button class="o" onclick="addCalc('/')">÷</button></div><hr><p>Typing: <b id="typeCode">print("Namaskar")</b></p><input id="typeIn" placeholder="Code lekha"><button class="b" onclick="checkTyping()">✅ CHECK</button><p id="typeOut"></p></div>
-
 <div class="card"><h3>🚀 Quick Menu</h3><div class="grid"><div class="gcard" onclick="showPage('learn')">📚<small>Class 1-12</small></div><div class="gcard" onclick="showPage('game')">🚜<small>Farm + VR</small></div><div class="gcard" onclick="showPage('research')">🔬<small>Research</small></div><div class="gcard" onclick="showPage('blog')">📝<small>Blog 100</small></div><div class="gcard" onclick="showPage('skill')">💪<small>Skill 100</small></div><div class="gcard" onclick="showPage('exam')">📝<small>Exam</small></div></div></div>
 </div>
-
 <div id="page-learn" style="display:none">
 <div class="card"><h3>📚 Class 1-12 Bacha!</h3><div id="classBtns" style="display:grid;grid-template-columns:repeat(6,1fr);gap:6px"></div><p id="classInfo" style="background:#fffbe6;padding:10px;border-radius:10px"></p></div>
 <div class="card"><h3>📖 <span id="lessonTitle">Class 1</span></h3><div class="codeBox" id="lessonCode"></div><p id="lessonText"></p><button class="g" onclick="startLessonGame()">🎮 LESSON GAME</button><div id="lessonGame"></div><p id="lessonOut"></p></div>
@@ -103,7 +91,6 @@ Pachara: Gravity / Black Hole / Veda / Success Formula / Class 10</div></div>
 <div class="card"><h3>🧠 DEBUG GAME</h3><div class="codeBox" id="debugCode"></div><div id="debugOpt"></div><p id="debugOut"></p></div>
 <div class="card"><h3>🧠 MEMORY BOSS</h3><p>Level: <b id="memLvl">1</b></p><div id="memShow" style="font-size:32px;text-align:center;background:#f3e5f5;padding:14px;border-radius:12px">?</div><button class="b" onclick="showMemBoss()">👀 DEKHA</button><div id="memInput" style="display:none"><input id="memIn" placeholder="Kan dekhila?"><button class="g" onclick="checkMemBoss()">✅ CHECK</button></div><p id="memOut"></p></div>
 </div>
-
 <div id="page-game" style="display:none">
 <div class="card"><h3>🥽 VR FARM</h3><img src="https://images.unsplash.com/photo-1500937386664-56d1dfef3854?w=600&q=70&auto=format&fit=crop" style="width:100%;height:120px;object-fit:cover;border-radius:14px" loading="lazy"><div class="vr-view"><div style="text-align:center;font-weight:bold">☀️ Pag: Khara | Mati: <span id="soilStatus">Sukhi</span></div><div class="soil"><span id="vrPlant">🟫 Mati</span></div><p id="vrHand" style="text-align:center;font-size:30px">🧑‍🌾 👇</p><p id="vrMsg" style="text-align:center;background:rgba(255,255,255,.9);color:#111;padding:8px;border-radius:10px;font-weight:bold">Pahale Bihan Bachau!</p></div>
 <p>Bihan: <select id="seed"><option value="🌾">🌾 Dhana - Rs 10</option><option value="🥔">🥔 Alu - Rs 15</option><option value="🧅">🧅 Piaja - Rs 20</option><option value="🍅">🍅 Tomato - Rs 25</option><option value="🌽">🌽 Makaa - Rs 30</option></select></p>
@@ -112,42 +99,33 @@ Pachara: Gravity / Black Hole / Veda / Success Formula / Class 10</div></div>
 <div class="card"><h3>✂️ TAILOR</h3><img src="https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=600&q=70&auto=format&fit=crop" style="width:100%;height:110px;object-fit:cover;border-radius:14px" loading="lazy"><p>Samaya: <b id="tailorTime">120</b></p><p><button onclick="tailorStep('mapa')">1. 📏 MAPA</button><button onclick="tailorStep('kata')">2. ✂️ KATA</button><button onclick="tailorStep('silaai')">3. 🧵 SILAAI</button><button onclick="tailorStep('press')">4. ♨️ PRESS</button></p><p id="tailorOut"></p><button class="g" onclick="startTailor()">⏱️ CHALLENGE</button><div id="tailorView" style="text-align:center;font-size:52px;background:#f3e5f5;padding:12px;border-radius:12px">👕❓</div></div>
 <div class="card"><h3>🏠 HOUSE REPAIR</h3><p id="houseView" style="font-size:36px;text-align:center">🏠💧💡🚪</p><p><button class="b" onclick="vrRepair('nal')">🔧 NAL</button><button class="o" onclick="vrRepair('light')">💡 LIGHT</button><button onclick="vrRepair('door')">🚪 KABAAT</button><button class="g" onclick="vrRepair('paint')">🎨 RONG</button></p><p id="repairOut"></p></div>
 </div>
-
 <div id="page-research" style="display:none"><div class="card"><h3>🔬 KPDH Research</h3><img src="https://images.unsplash.com/photo-1532094349884-543bc11b234d?w=600&q=70&auto=format&fit=crop" style="width:100%;height:120px;object-fit:cover;border-radius:14px" loading="lazy"><input id="resSearch" placeholder="Search..."><button class="teal" onclick="searchResearch()" style="width:100%">🔍 Search</button><p><button class="teal" onclick="filterRes('All')">All</button><button onclick="filterRes('Physics')">Physics</button><button onclick="filterRes('Math')">Math</button><button onclick="filterRes('Research')">Research</button><button onclick="filterRes('Technology')">Technology</button></p><div id="resList"></div></div></div>
-
 <div id="page-blog" style="display:none"><div class="card"><h3>📝 KPDH BLOG - 1 to 100</h3><img src="https://images.unsplash.com/photo-1488190211105-8b0e65b80b4e?w=600&q=70&auto=format&fit=crop" style="width:100%;height:120px;object-fit:cover;border-radius:14px" loading="lazy"><input id="blogSearch" placeholder="Blog Khoja..."><button class="teal" onclick="searchBlog()">🔍 Khoja</button><p>Blog: <b>100</b> ta | <button onclick="filterBlog('All')">Sabu</button><button onclick="filterBlog('Coding')">💻 Coding</button><button onclick="filterBlog('Motivation')">🔥 Motivation</button><button onclick="filterBlog('Gaon')">🌾 Gaon</button></p><div id="blogList"></div></div></div>
-
 <div id="page-skill" style="display:none"><div class="card"><h3>💪 CODING SKILL - 1 to 100!</h3><img src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?w=600&q=70&auto=format&fit=crop" style="width:100%;height:120px;object-fit:cover;border-radius:14px" loading="lazy"><p>Tuma Level: <b id="skillLevel">1</b>/100 | Points: <b id="skillPts">0</b></p><div class="bar"><div class="fill" id="skillBar" style="width:1%"></div></div><input id="skillSearch" placeholder="Skill Khoja..."><button class="teal" onclick="searchSkill()">🔍 Khoja</button><div id="skillList"></div></div></div>
-
 <div id="page-exam" style="display:none">
 <div class="card"><h3>💻 PERFECT CODING EXAMPLE</h3><img src="https://images.unsplash.com/photo-1542831371-29b0f74f9713?w=600&q=70&auto=format&fit=crop" style="width:100%;height:120px;object-fit:cover;border-radius:14px" loading="lazy"><p><button onclick="showExample('html')">🌐 HTML</button><button onclick="showExample('css')">🎨 CSS</button><button onclick="showExample('js')">⚡ JS</button><button onclick="showExample('python')">🐍 Python</button><button onclick="showExample('calc')">🧮 Calc</button></p><div class="codeBox" id="exCode">Example Bacha!</div><button class="g" onclick="runExample()" style="width:95%">▶️ RUN KARA!</button><div id="exOut" style="background:#fffbe6;padding:12px;border-radius:12px;margin-top:8px;min-height:60px">Output Ethe Asiba...</div><p><button onclick="copyExample()">📋 COPY</button><button onclick="practiceExample()">✍️ PRACTICE</button></p><div id="practiceBox" style="display:none"><p><b>✍️ Tume Lekha!</b></p><textarea id="practiceIn" placeholder="Code Lekha..."></textarea><button class="g" onclick="checkPractice()">✅ CHECK</button><p id="practiceOut"></p></div></div>
 <div class="card"><h3>📝 PRACTICE EXAM - 20 Prasna | 5 Minute!</h3><p>Samaya: <b id="examTime">300</b> sec | Prasna: <b id="examQNo">0</b>/20 | Thik: <b id="examRight">0</b></p><div id="examArea"><button class="o" onclick="startExam()" style="width:95%;font-size:18px">📝 EXAM ARAMBHA!</button></div><p id="examResult" style="background:#fffbe6;padding:10px;border-radius:10px;display:none"></p></div>
 </div>
-
 <div id="page-challenge" style="display:none">
 <div class="card"><h3>⚔️ BOSS CHALLENGE</h3><div id="bossArea"></div><p>Boss Score: <b id="bossScore">0</b>/5</p><button class="o" onclick="startBoss()">⚔️ BOSS ARAMBHA</button></div>
 <div class="card"><h3>🏆 CERTIFICATE</h3><input id="cn" placeholder="Tuma Nickname"><button onclick="makeCert()">🏆 CERTIFICATE</button><div id="cb" style="display:none;border:3px solid gold;padding:14px;text-align:center;background:#fffbe6;border-radius:12px"><h2>🏆 KPDH CODER CHAMPION</h2><h3 id="co"></h3><p>Points: <b id="cp"></b> | Level: <b id="cl"></b> | Class: <b id="certClass"></b></p><p>KPDH AI 8 - Towards an Intelligent and Harmonious Universe!</p></div></div>
 </div>
-
 <div id="page-data" style="display:none">
-<div class="card"><h3>🗄️ KPDH DATABASE</h3><p><b>DB:</b> KPDH_Universal_DB | <b>Status:</b> <span style="color:green">● LIVE</span> | <b>Version:</b> 10.0</p><input id="dbSearch" placeholder="Database re Khoja..."><button class="teal" onclick="searchDB()">🔍 Khoja</button><button class="red" onclick="clearDB()">🗑️ Sabu Delete</button><p><button onclick="showDB('all')">📋 Sabu</button><button onclick="showDB('chat')">💬 Chat</button><button onclick="showDB('note')">📝 Notes</button><button onclick="showDB('calc')">🧮 Calc</button><button onclick="showDB('game')">🎮 Game</button></p><div id="dbList"></div><div class="codeBox" id="dbRaw"></div></div>
+<div class="card"><h3>🗄️ KPDH DATABASE</h3><p><b>DB:</b> KPDH_Universal_DB | <b>Status:</b> <span style="color:green">● LIVE</span> | <b>Version:</b> 10.1</p><input id="dbSearch" placeholder="Database re Khoja..."><button class="teal" onclick="searchDB()">🔍 Khoja</button><button class="red" onclick="clearDB()">🗑️ Sabu Delete</button><p><button onclick="showDB('all')">📋 Sabu</button><button onclick="showDB('chat')">💬 Chat</button><button onclick="showDB('note')">📝 Notes</button><button onclick="showDB('calc')">🧮 Calc</button><button onclick="showDB('game')">🎮 Game</button></p><div id="dbList"></div><div class="codeBox" id="dbRaw"></div></div>
 <div class="card"><h3>📥 Import</h3><textarea id="importText" placeholder="Export Data Paste kara..."></textarea><button class="g" onclick="importData()">📥 IMPORT</button><p id="importOut"></p></div>
 </div>
-
 <div id="page-profile" style="display:none">
 <div class="card" style="text-align:center"><h3>👤 Profile</h3><img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?w=400&q=70&auto=format&fit=crop" style="width:90px;height:90px;border-radius:20px;border:4px solid gold;object-fit:cover" loading="lazy"><h2>KPDH AI 8 User</h2><p>🌍 Universal AI Research Platform<br>📚 Learn • 💻 Code • 🎮 Play • 🔬 Research</p><p>Points: <b id="pts3">0</b> | ID: <b>KPDH-AI8-001</b></p><input id="myName" placeholder="Tuma Nickname"><button onclick="saveName()">💾 Save</button><br><button onclick="shareApp()">📤 Share App</button><button class="red" onclick="clearData()">🗑️ Saafa</button></div>
 <div class="card"><h3>📖 About KPDH AI 8</h3><img src="https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?w=600&q=70&auto=format&fit=crop" style="width:100%;height:120px;object-fit:cover;border-radius:14px" loading="lazy"><p><b>App:</b> KPDH AI 8 - Universal AI Research & Innovation<br><b>Full Form:</b> Knowledge • Progress • Development • Harmony<br><b>Mission:</b> Sabu Pila Coding, Research, AI Sikhibe!</p><button class="g" onclick="shareApp()">📤 Share</button></div>
 <div class="card" style="text-align:center;background:linear-gradient(135deg,#6a1b9a,#ff6f00);color:#fff"><h2>🙏 Jay Jagannath!</h2><p>KPDH AI 8 - Towards an Intelligent and Harmonious Universe!</p></div>
 </div>
-
 <div class="nav"><button onclick="showPage('home')">🏠<small>Home</small></button><button onclick="showPage('learn')">📚<small>Learn</small></button><button onclick="showPage('game')">🎮<small>Game</small></button><button onclick="showPage('blog')">📝<small>Blog</small></button><button onclick="showPage('skill')">💪<small>Skill</small></button><button onclick="showPage('exam')">📝<small>Exam</small></button><button onclick="showPage('data')">🗄️<small>Data</small></button><button onclick="showPage('profile')">👤<small>Profile</small></button></div>
-
 <script>
 let pts=parseInt(localStorage.getItem('kpdh_pts')||0);
 let curClass=1,harv=0,earn=0,vrStep=0,vrCrop='',farmTool='plant',farmState=Array(8).fill('🟫'),farmHarvest=0,farmTimer=null,farmTime=60,tailorDone=[],tailorTime=120,tailorTimer=null,curDBFilter='all',chalIdx=0,myChal=[],memLvl=1,memAns='',curType=0,debugIdx=0,bossIdx=0,bossScore=0;
 function getDB(){try{return JSON.parse(localStorage.getItem('kpdh_db')||'[]')}catch(e){return []}}
 function saveDB(db){localStorage.setItem('kpdh_db',JSON.stringify(db)); updateStats()}
-function addToDB(type,title,data){let db=getDB(); db.unshift({id:Date.now(),type:type,title:title,data:data,[STRIPPED] Date().toLocaleString('en-IN')}); if(db.length>500) db=db.slice(0,500); saveDB(db)}
+function addToDB(type,title,data){let db=getDB(); let now=new Date().toLocaleString('en-IN'); db.unshift({id:Date.now(),type:type,title:title,data:data,time:now}); if(db.length>500){db=db.slice(0,500)} saveDB(db)}
 function updateStats(){let db=getDB(); document.getElementById('dataCount').innerText=db.length; document.getElementById('sChat').innerText=db.filter(function(x){return x.type=='chat'}).length; document.getElementById('sNotes').innerText=db.filter(function(x){return x.type=='note'}).length; document.getElementById('sPts').innerText=pts; document.getElementById('sHarv').innerText=harv}
 function up(){document.getElementById('pts').innerText=pts; document.getElementById('pts3').innerText=pts; document.getElementById('curClass').innerText=curClass; document.getElementById('lvl').innerText=pts<100?'Beginner':pts<300?'Coder':pts<600?'Pro':'🏆 Champion'; document.getElementById('prog').style.width=Math.min(pts/6,100)+'%'; localStorage.setItem('kpdh_pts',pts); updateStats()}
 function showPage(p){['home','learn','game','research','challenge','data','profile','blog','skill','exam'].forEach(function(x){let e=document.getElementById('page-'+x); if(e) e.style.display=x==p?'block':'none'}); if(p=='blog') renderBlog(BLOGS); if(p=='skill') renderSkill(SKILLS); if(p=='data') showDB(curDBFilter)}
