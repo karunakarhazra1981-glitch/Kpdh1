@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="theme-color" content="#0f2027">
-<title>KPDH AI 8 - Universal AI Research</title>
+<title>KPDH AI 8 - V11.1 Backend</title>
 <style>
 *{box-sizing:border-box}
 body{font-family:Arial;background:#0f2027;margin:0;color:#fff;padding-bottom:95px}
@@ -19,7 +19,7 @@ button:active{transform:scale(.95)}
 .red{background:linear-gradient(135deg,#ff1744,#ff5252)}
 .pink{background:linear-gradient(135deg,#ec407a,#ff6f00)}
 input,select,textarea{width:100%;padding:12px;border-radius:12px;border:2px solid #ddd;font-size:15px;margin:4px 0}
-.chatBox{height:250px;overflow-y:auto;background:#f5f0ff;padding:10px;border-radius:14px}
+.chatBox{height:260px;overflow-y:auto;background:#f5f0ff;padding:10px;border-radius:14px}
 .msg{padding:10px 12px;border-radius:16px;margin:6px 0;max-width:88%;font-size:15px;white-space:pre-wrap}
 .me{background:#448AFF;color:#fff;margin-left:auto}
 .ai{background:#fff;border:1px solid #ddd}
@@ -44,43 +44,46 @@ th{background:#0f2027;color:#fff}
 .soil{width:100%;height:90px;background:radial-gradient(circle at 30% 30%,#8d6e63,#5d4037);border-radius:20px;margin-top:40px;display:flex;align-items:center;justify-content:center;font-size:42px}
 .classBtn{width:46px;height:46px;font-size:16px;border-radius:14px}
 .sel{border:3px solid #6a1b9a;background:#f3e5f5}
-.coverImg{width:100%;height:220px;object-fit:cover;display:block}
+.coverImg{width:100%;height:200px;object-fit:cover;display:block}
+.status{font-size:12px;padding:6px;border-radius:20px;display:inline-block}
+.online{background:#00e676;color:#000}
+.offline{background:#ffcc00;color:#000}
 </style>
 </head>
 <body>
-<img class="coverImg" src="https://images.unsplash.com/photo-1677442136019-21780ecad995?w=800&q=80&auto=format&fit=crop" alt="KPDH AI 8" loading="eager">
-<div style="background:linear-gradient(135deg,#0f2027,#1565c0);padding:10px;text-align:center"><h2 style="margin:2px 0">🤖 KPDH AI 8</h2><p style="margin:0;color:#FFEB3B;font-weight:bold">Universal AI Research • Innovation • Discovery • Intelligence • Future</p><p style="margin:4px 0;color:#fff;font-size:12px">Mathematics • Physics • Healthcare • Environment • Data • Robotics • Coding • Universe</p></div>
+<img class="coverImg" src="https://images.unsplash.com/photo-1677442136019-21780ecad995?w=800&q=80&auto=format&fit=crop" loading="eager">
+<div style="background:linear-gradient(135deg,#0f2027,#1565c0);padding:10px;text-align:center"><h2 style="margin:2px 0">🤖 KPDH AI 8 - V11.1</h2><p style="margin:0;color:#FFEB3B;font-weight:bold">Universal AI Research • Backend Connected</p><p style="margin:4px 0"><span id="backendStatus" class="status offline">● Backend: Checking...</span></p></div>
 <div class="top">
 <img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?w=200&q=80&auto=format&fit=crop" style="width:80px;height:80px;border-radius:20px;border:4px solid #00E5C0;object-fit:cover" loading="lazy">
-<p style="margin:6px 0;color:#00E5C0;font-weight:bold">KPDH AI 8 • V10.1 CORRECT • FAST</p>
+<p style="margin:6px 0;color:#00E5C0;font-weight:bold">KPDH AI 8 • V11.1 • Backend + Local AI</p>
 <p style="margin:0;font-size:12px;color:#ccc">Knowledge • Progress • Development • Harmony</p>
 <p style="margin:6px 0">⭐ <b id="pts">0</b> | 💾 Data: <b id="dataCount">0</b> | 🏆 <b id="lvl">Beginner</b> | 📚 Class: <b id="curClass">1</b></p>
 <div class="bar" style="background:#ffffff44"><div class="fill" id="prog"></div></div>
+<div style="margin-top:8px"><input id="backendUrl" placeholder="Backend URL - https://tuma-backend.onrender.com"><button class="teal" onclick="setBackend()">🔗 BACKEND JODO</button><button onclick="testBackend()">🧪 TEST</button></div>
 <button id="installBtn" style="background:#fff;color:#1565c0;display:none;margin-top:6px">📱 APP INSTALL</button>
 </div>
 <div class="card" style="background:linear-gradient(135deg,#0f2027,#1565c0);color:#fff;text-align:center">
 <img src="https://images.unsplash.com/photo-1635372722656-389f87a941b7?w=600&q=70&auto=format&fit=crop" style="width:100%;height:120px;object-fit:cover;border-radius:14px" loading="lazy">
-<h2>🧮 SUCCESS FORMULA ⭐</h2>
-<h3 style="color:#00E5C0">SUCCESS = ( Dream + Hard Work + Practice ) × Consistency</h3>
+<h2>🧮 SUCCESS FORMULA ⭐</h2><h3 style="color:#00E5C0">SUCCESS = ( Dream + Hard Work + Practice ) × Consistency</h3>
 <div class="codeBox" style="text-align:left">D=<input id="bS" type="number" value="10" style="width:60px;display:inline"> H=<input id="bP" type="number" value="10" style="width:60px;display:inline"> P=<input id="bA" type="number" value="10" style="width:60px;display:inline"> C=<input id="bN" type="number" value="365" style="width:70px;display:inline"></div>
 <button class="g" onclick="calcBikrant()" style="width:95%;font-size:18px">🧮 SCORE DEKHA!</button>
 <h2 id="bikrantOut">⭐ Score: ?</h2><p id="bikrantMsg">Tuma Score Hisab Kara!</p>
 </div>
 <div id="page-home">
-<div class="card"><h3>🔍 Google Search - FIXED!</h3>
+<div class="card"><h3>🔍 Google Search</h3>
 <div style="display:flex;gap:6px"><input id="googleQ" placeholder="Google re Khoja..."><button class="b" onclick="googleSearch()">🔍 Google</button></div>
-<div style="margin-top:8px"><input id="googleQ2" placeholder="App Bhitare Khoja..."><button class="teal" onclick="googleInApp()">🔍 App Bhitare Khoja</button><iframe id="googleFrame" src="" style="width:100%;height:350px;border:2px solid #ddd;border-radius:12px;display:none"></iframe></div>
-<p><button onclick="googleSearch2('Science news')">📰 Science</button><button onclick="googleSearch2('Coding tutorial')">💻 Coding</button><button onclick="googleSearch2('Job 2026')">💼 Job</button></p>
-<p><button class="teal" onclick="showPage('blog')">📝 Blog 1-100</button><button class="o" onclick="showPage('skill')">💪 Skill 1-100</button><button class="pink" onclick="showPage('exam')">📝 Exam</button></p></div>
+<div style="margin-top:8px"><input id="googleQ2" placeholder="App Bhitare Khoja..."><button class="teal" onclick="googleInApp()">🔍 App Bhitare</button><iframe id="googleFrame" src="" style="width:100%;height:300px;border:2px solid #ddd;border-radius:12px;display:none"></iframe></div>
+<p><button class="teal" onclick="showPage('blog')">📝 Blog 1-100</button><button class="o" onclick="showPage('skill')">💪 Skill 1-100</button><button class="pink" onclick="showPage('exam')">📝 Exam</button><button class="b" onclick="showPage('backend')">⚙️ Backend</button></p></div>
 <div class="card"><h3>🌍 DATA CENTER - LIVE</h3>
 <div class="grid"><div class="statBox">💬<br><b id="sChat">0</b><br><small>Chats</small></div><div class="statBox">📝<br><b id="sNotes">0</b><br><small>Notes</small></div><div class="statBox">🔬<br><b id="sRes">5</b><br><small>Research</small></div><div class="statBox">🌾<br><b id="sHarv">0</b><br><small>Harvest</small></div><div class="statBox">👤<br><b id="sUsers">1</b><br><small>Users</small></div><div class="statBox">⭐<br><b id="sPts">0</b><br><small>Points</small></div></div>
 <p><button class="teal" onclick="showPage('data')">🗄️ DATABASE</button><button class="o" onclick="exportData()">📤 EXPORT</button><button class="b" onclick="backupData()">💾 BACKUP</button></p></div>
-<div class="card"><h3>🤖 KPDH AI 8 - Pachara!</h3>
-<div class="chatBox" id="chat"><div class="msg ai">🙏 Namaskar! Mu KPDH AI 8! Pachara: Gravity / Black Hole / Veda / Success Formula / Class 10</div></div>
+<div class="card"><h3>🤖 KPDH AI 8 - Backend + Local AI</h3>
+<div class="chatBox" id="chat"><div class="msg ai">🙏 Namaskar! Mu KPDH AI 8 V11.1! Backend Thile Backend ru, Nahin Thile Local AI ru Uttar Asiba! Pachara: Gravity / Black Hole / Veda / Success Formula</div></div>
 <div style="display:flex;gap:6px;margin-top:8px"><input id="q" placeholder="Ask KPDH AI 8..."><button class="g" onclick="askAI()">➤</button></div>
-<p><button onclick="quickAsk('Gravity')">⚛️ Gravity</button><button onclick="quickAsk('Black Hole')">🌑 Black Hole</button><button onclick="quickAsk('25+25*2')">🧮 25+25*2</button><button onclick="quickAsk('Veda')">🕉️ Veda</button><button onclick="quickAsk('Success Formula')">🧮 Success Formula</button></p></div>
-<div class="card"><h3>📝 Quick Notes</h3><input id="noteTitle" placeholder="Note Title"><textarea id="noteText" placeholder="Note lekha..."></textarea><button class="g" onclick="saveNote()">💾 NOTE SAVE</button><p id="noteOut"></p></div>
-<div class="card"><h3>🧮 Calculator + Typing</h3><input id="calc" placeholder="25+25*2"><button class="g" onclick="doCalc()" style="width:100%">= ANSWER</button><p id="calcOut" style="font-size:22px;text-align:center"></p>
+<p><button onclick="quickAsk('Gravity')">⚛️ Gravity</button><button onclick="quickAsk('Black Hole')">🌑 Black Hole</button><button onclick="quickAsk('25+25*2')">🧮 25+25*2</button><button onclick="quickAsk('Veda')">🕉️ Veda</button><button onclick="quickAsk('Success Formula')">🧮 Success Formula</button></p>
+<p id="aiSource" style="font-size:12px;color:#666">Source: Local AI</p></div>
+<div class="card"><h3>📝 Quick Notes - Backend re Bi Save!</h3><input id="noteTitle" placeholder="Note Title"><textarea id="noteText" placeholder="Note lekha..."></textarea><button class="g" onclick="saveNote()">💾 NOTE SAVE</button><p id="noteOut"></p></div>
+<div class="card"><h3>🧮 Calculator - Backend Math!</h3><input id="calc" placeholder="25+25*2"><button class="g" onclick="doCalc()" style="width:100%">= ANSWER</button><p id="calcOut" style="font-size:22px;text-align:center"></p>
 <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px"><button onclick="addCalc('7')">7</button><button onclick="addCalc('8')">8</button><button onclick="addCalc('9')">9</button><button class="o" onclick="addCalc('+')">+</button><button onclick="addCalc('4')">4</button><button onclick="addCalc('5')">5</button><button onclick="addCalc('6')">6</button><button class="o" onclick="addCalc('-')">-</button><button onclick="addCalc('1')">1</button><button onclick="addCalc('2')">2</button><button onclick="addCalc('3')">3</button><button class="o" onclick="addCalc('*')">×</button><button onclick="addCalc('0')">0</button><button onclick="addCalc('.')">.</button><button onclick="clearCalc()">C</button><button class="o" onclick="addCalc('/')">÷</button></div><hr><p>Typing: <b id="typeCode">print("Namaskar")</b></p><input id="typeIn" placeholder="Code lekha"><button class="b" onclick="checkTyping()">✅ CHECK</button><p id="typeOut"></p></div>
 <div class="card"><h3>🚀 Quick Menu</h3><div class="grid"><div class="gcard" onclick="showPage('learn')">📚<small>Class 1-12</small></div><div class="gcard" onclick="showPage('game')">🚜<small>Farm + VR</small></div><div class="gcard" onclick="showPage('research')">🔬<small>Research</small></div><div class="gcard" onclick="showPage('blog')">📝<small>Blog 100</small></div><div class="gcard" onclick="showPage('skill')">💪<small>Skill 100</small></div><div class="gcard" onclick="showPage('exam')">📝<small>Exam</small></div></div></div>
 </div>
@@ -106,59 +109,59 @@ th{background:#0f2027;color:#fff}
 <div class="card"><h3>💻 PERFECT CODING EXAMPLE</h3><img src="https://images.unsplash.com/photo-1542831371-29b0f74f9713?w=600&q=70&auto=format&fit=crop" style="width:100%;height:120px;object-fit:cover;border-radius:14px" loading="lazy"><p><button onclick="showExample('html')">🌐 HTML</button><button onclick="showExample('css')">🎨 CSS</button><button onclick="showExample('js')">⚡ JS</button><button onclick="showExample('python')">🐍 Python</button><button onclick="showExample('calc')">🧮 Calc</button></p><div class="codeBox" id="exCode">Example Bacha!</div><button class="g" onclick="runExample()" style="width:95%">▶️ RUN KARA!</button><div id="exOut" style="background:#fffbe6;padding:12px;border-radius:12px;margin-top:8px;min-height:60px">Output Ethe Asiba...</div><p><button onclick="copyExample()">📋 COPY</button><button onclick="practiceExample()">✍️ PRACTICE</button></p><div id="practiceBox" style="display:none"><p><b>✍️ Tume Lekha!</b></p><textarea id="practiceIn" placeholder="Code Lekha..."></textarea><button class="g" onclick="checkPractice()">✅ CHECK</button><p id="practiceOut"></p></div></div>
 <div class="card"><h3>📝 PRACTICE EXAM - 20 Prasna | 5 Minute!</h3><p>Samaya: <b id="examTime">300</b> sec | Prasna: <b id="examQNo">0</b>/20 | Thik: <b id="examRight">0</b></p><div id="examArea"><button class="o" onclick="startExam()" style="width:95%;font-size:18px">📝 EXAM ARAMBHA!</button></div><p id="examResult" style="background:#fffbe6;padding:10px;border-radius:10px;display:none"></p></div>
 </div>
+<div id="page-backend" style="display:none">
+<div class="card"><h3>⚙️ BACKEND - API Test</h3><p>Backend URL:</p><input id="backendUrl2" placeholder="https://tuma-backend.onrender.com"><button class="teal" onclick="setBackend2()">🔗 JODO + SAVE</button><p><button onclick="testBackend()">🧪 /health Test</button><button onclick="testBackendChat()">💬 /chat Test</button><button onclick="testBackendMath()">🧮 /math Test</button></p><div class="codeBox" id="backendOut">Backend Test Output Ethe Asiba...</div><div class="codeBox">API Endpoints:
+GET /api/v1/health
+POST /api/v1/chat
+POST /api/v1/research
+GET /api/v1/research
+POST /api/v1/knowledge
+GET /api/v1/knowledge?q=
+POST /api/v1/math/evaluate</div></div>
+</div>
 <div id="page-challenge" style="display:none">
 <div class="card"><h3>⚔️ BOSS CHALLENGE</h3><div id="bossArea"></div><p>Boss Score: <b id="bossScore">0</b>/5</p><button class="o" onclick="startBoss()">⚔️ BOSS ARAMBHA</button></div>
 <div class="card"><h3>🏆 CERTIFICATE</h3><input id="cn" placeholder="Tuma Nickname"><button onclick="makeCert()">🏆 CERTIFICATE</button><div id="cb" style="display:none;border:3px solid gold;padding:14px;text-align:center;background:#fffbe6;border-radius:12px"><h2>🏆 KPDH CODER CHAMPION</h2><h3 id="co"></h3><p>Points: <b id="cp"></b> | Level: <b id="cl"></b> | Class: <b id="certClass"></b></p><p>KPDH AI 8 - Towards an Intelligent and Harmonious Universe!</p></div></div>
 </div>
 <div id="page-data" style="display:none">
-<div class="card"><h3>🗄️ KPDH DATABASE</h3><p><b>DB:</b> KPDH_Universal_DB | <b>Status:</b> <span style="color:green">● LIVE</span> | <b>Version:</b> 10.1</p><input id="dbSearch" placeholder="Database re Khoja..."><button class="teal" onclick="searchDB()">🔍 Khoja</button><button class="red" onclick="clearDB()">🗑️ Sabu Delete</button><p><button onclick="showDB('all')">📋 Sabu</button><button onclick="showDB('chat')">💬 Chat</button><button onclick="showDB('note')">📝 Notes</button><button onclick="showDB('calc')">🧮 Calc</button><button onclick="showDB('game')">🎮 Game</button></p><div id="dbList"></div><div class="codeBox" id="dbRaw"></div></div>
+<div class="card"><h3>🗄️ KPDH DATABASE</h3><p><b>DB:</b> KPDH_Universal_DB | <b>Status:</b> <span style="color:green">● LIVE</span> | <b>Version:</b> 11.1</p><input id="dbSearch" placeholder="Database re Khoja..."><button class="teal" onclick="searchDB()">🔍 Khoja</button><button class="red" onclick="clearDB()">🗑️ Sabu Delete</button><p><button onclick="showDB('all')">📋 Sabu</button><button onclick="showDB('chat')">💬 Chat</button><button onclick="showDB('note')">📝 Notes</button><button onclick="showDB('calc')">🧮 Calc</button><button onclick="showDB('game')">🎮 Game</button></p><div id="dbList"></div><div class="codeBox" id="dbRaw"></div></div>
 <div class="card"><h3>📥 Import</h3><textarea id="importText" placeholder="Export Data Paste kara..."></textarea><button class="g" onclick="importData()">📥 IMPORT</button><p id="importOut"></p></div>
 </div>
 <div id="page-profile" style="display:none">
 <div class="card" style="text-align:center"><h3>👤 Profile</h3><img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?w=400&q=70&auto=format&fit=crop" style="width:90px;height:90px;border-radius:20px;border:4px solid gold;object-fit:cover" loading="lazy"><h2>KPDH AI 8 User</h2><p>🌍 Universal AI Research Platform<br>📚 Learn • 💻 Code • 🎮 Play • 🔬 Research</p><p>Points: <b id="pts3">0</b> | ID: <b>KPDH-AI8-001</b></p><input id="myName" placeholder="Tuma Nickname"><button onclick="saveName()">💾 Save</button><br><button onclick="shareApp()">📤 Share App</button><button class="red" onclick="clearData()">🗑️ Saafa</button></div>
-<div class="card"><h3>📖 About KPDH AI 8</h3><img src="https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?w=600&q=70&auto=format&fit=crop" style="width:100%;height:120px;object-fit:cover;border-radius:14px" loading="lazy"><p><b>App:</b> KPDH AI 8 - Universal AI Research & Innovation<br><b>Full Form:</b> Knowledge • Progress • Development • Harmony<br><b>Mission:</b> Sabu Pila Coding, Research, AI Sikhibe!</p><button class="g" onclick="shareApp()">📤 Share</button></div>
+<div class="card"><h3>📖 About KPDH AI 8</h3><img src="https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?w=600&q=70&auto=format&fit=crop" style="width:100%;height:120px;object-fit:cover;border-radius:14px" loading="lazy"><p><b>App:</b> KPDH AI 8 - Universal AI Research & Innovation<br><b>Full Form:</b> Knowledge • Progress • Development • Harmony<br><b>Backend:</b> FastAPI + Python • Frontend: HTML + JS</p><button class="g" onclick="shareApp()">📤 Share</button></div>
 <div class="card" style="text-align:center;background:linear-gradient(135deg,#6a1b9a,#ff6f00);color:#fff"><h2>🙏 Jay Jagannath!</h2><p>KPDH AI 8 - Towards an Intelligent and Harmonious Universe!</p></div>
 </div>
 <div class="nav"><button onclick="showPage('home')">🏠<small>Home</small></button><button onclick="showPage('learn')">📚<small>Learn</small></button><button onclick="showPage('game')">🎮<small>Game</small></button><button onclick="showPage('blog')">📝<small>Blog</small></button><button onclick="showPage('skill')">💪<small>Skill</small></button><button onclick="showPage('exam')">📝<small>Exam</small></button><button onclick="showPage('data')">🗄️<small>Data</small></button><button onclick="showPage('profile')">👤<small>Profile</small></button></div>
 <script>
+let BACKEND_URL = localStorage.getItem('kpdh_backend') || '';
 let pts=parseInt(localStorage.getItem('kpdh_pts')||0);
 let curClass=1,harv=0,earn=0,vrStep=0,vrCrop='',farmTool='plant',farmState=Array(8).fill('🟫'),farmHarvest=0,farmTimer=null,farmTime=60,tailorDone=[],tailorTime=120,tailorTimer=null,curDBFilter='all',chalIdx=0,myChal=[],memLvl=1,memAns='',curType=0,debugIdx=0,bossIdx=0,bossScore=0;
 function getDB(){try{return JSON.parse(localStorage.getItem('kpdh_db')||'[]')}catch(e){return []}}
 function saveDB(db){localStorage.setItem('kpdh_db',JSON.stringify(db)); updateStats()}
-function addToDB(type,title,data){let db=getDB(); let now=new Date().toLocaleString('en-IN'); db.unshift({id:Date.now(),type:type,title:title,data:data,time:now}); if(db.length>500){db=db.slice(0,500)} saveDB(db)}
+function addToDB(type,title,data){let db=getDB(); let now=new Date().toLocaleString('en-IN'); db.unshift({id:Date.now(),type:type,title:title,data:data,created:now}); if(db.length>500){db=db.slice(0,500)} saveDB(db)}
 function updateStats(){let db=getDB(); document.getElementById('dataCount').innerText=db.length; document.getElementById('sChat').innerText=db.filter(function(x){return x.type=='chat'}).length; document.getElementById('sNotes').innerText=db.filter(function(x){return x.type=='note'}).length; document.getElementById('sPts').innerText=pts; document.getElementById('sHarv').innerText=harv}
 function up(){document.getElementById('pts').innerText=pts; document.getElementById('pts3').innerText=pts; document.getElementById('curClass').innerText=curClass; document.getElementById('lvl').innerText=pts<100?'Beginner':pts<300?'Coder':pts<600?'Pro':'🏆 Champion'; document.getElementById('prog').style.width=Math.min(pts/6,100)+'%'; localStorage.setItem('kpdh_pts',pts); updateStats()}
-function showPage(p){['home','learn','game','research','challenge','data','profile','blog','skill','exam'].forEach(function(x){let e=document.getElementById('page-'+x); if(e) e.style.display=x==p?'block':'none'}); if(p=='blog') renderBlog(BLOGS); if(p=='skill') renderSkill(SKILLS); if(p=='data') showDB(curDBFilter)}
+function showPage(p){['home','learn','game','research','challenge','data','profile','blog','skill','exam','backend'].forEach(function(x){let e=document.getElementById('page-'+x); if(e) e.style.display=x==p?'block':'none'}); if(p=='blog') renderBlog(BLOGS); if(p=='skill') renderSkill(SKILLS); if(p=='data') showDB(curDBFilter)}
 function shareApp(){if(navigator.share) navigator.share({title:'KPDH AI 8',text:'KPDH AI 8 - Universal AI Research Platform',url:location.href}); else prompt('Link Copy:',location.href)}
+async function apiCall(path, method, body){ if(!BACKEND_URL) return null; try{ let res = await fetch(BACKEND_URL.replace(/\/$/,'') + path, {method: method||'GET', headers:{'Content-Type':'application/json'}, body: body ? JSON.stringify(body) : undefined}); return await res.json(); }catch(e){ return null; } }
+function setBackend(){ let u=document.getElementById('backendUrl').value.trim(); if(!u) return alert('Backend URL Lekha!'); BACKEND_URL=u; localStorage.setItem('kpdh_backend', u); document.getElementById('backendUrl2').value=u; alert('Backend Jodila!'); testBackend(); }
+function setBackend2(){ let u=document.getElementById('backendUrl2').value.trim(); if(!u) return alert('Backend URL Lekha!'); BACKEND_URL=u; localStorage.setItem('kpdh_backend', u); document.getElementById('backendUrl').value=u; alert('Backend Jodila!'); testBackend(); }
+async function testBackend(){ let el=document.getElementById('backendStatus'); let out=document.getElementById('backendOut'); if(!BACKEND_URL){ el.innerText='● Backend: Not Set - Local AI Chaluchhi'; el.className='status offline'; if(out) out.innerText='Backend URL Dia - Nahin Thile Local AI Chaliba'; return; } el.innerText='● Backend: Checking...'; let r=await apiCall('/api/v1/health','GET'); if(r && r.status=='ok'){ el.innerText='● Backend: ONLINE ✅'; el.className='status online'; if(out) out.innerText='✅ Backend ONLINE!\n'+JSON.stringify(r,null,2); document.getElementById('aiSource').innerText='Source: Backend API ✅'; } else{ el.innerText='● Backend: OFFLINE - Local AI'; el.className='status offline'; if(out) out.innerText='❌ Backend Offline - Local AI Chaliba'; } }
+async function testBackendChat(){ let r=await apiCall('/api/v1/chat','POST',{message:'Gravity',user:'guest'}); document.getElementById('backendOut').innerText='Chat Test:\n'+JSON.stringify(r,null,2); }
+async function testBackendMath(){ let r=await apiCall('/api/v1/math/evaluate','POST',{expression:'25+25'}); document.getElementById('backendOut').innerText='Math Test:\n'+JSON.stringify(r,null,2); }
 function calcBikrant(){let s=parseFloat(document.getElementById('bS').value)||0; let p=parseFloat(document.getElementById('bP').value)||0; let a=parseFloat(document.getElementById('bA').value)||0; let n=parseFloat(document.getElementById('bN').value)||0; let score=(s+p+a)*n; document.getElementById('bikrantOut').innerText='⭐ Score: '+score; document.getElementById('bikrantMsg').innerText=score>=10000?'🏆 CHAMPION!':score>=5000?'🔥 Bhala!':'💪 Abhyasa Jari Rakha!'; addToDB('calc','Success Formula = '+score,'D='+s+' H='+p+' P='+a+' C='+n); pts+=30; up()}
 function googleSearch(){let q=document.getElementById('googleQ').value.trim(); if(!q) return alert('Kana Khojiba Lekha!'); addToDB('chat','Google: '+q,'Google: '+q); pts+=5; up(); let a=document.createElement('a'); a.href='https://www.google.com/search?q='+encodeURIComponent(q); a.target='_blank'; a.rel='noopener'; document.body.appendChild(a); a.click(); a.remove()}
 function googleSearch2(q){document.getElementById('googleQ').value=q; googleSearch()}
 function googleInApp(){let q=document.getElementById('googleQ2').value.trim(); if(!q) return alert('Kana Khojiba Lekha!'); let f=document.getElementById('googleFrame'); f.style.display='block'; f.src='https://duckduckgo.com/?q='+encodeURIComponent(q)+'&ia=web'; addToDB('chat','Search: '+q,'Search: '+q); pts+=5; up()}
-function aiAnswer(question){
- let q=question.toLowerCase();
- if(q.indexOf('success formula')>-1) return '🧮 SUCCESS FORMULA ⭐\nSUCCESS = (Dream + Hard Work + Practice) x Consistency\n(D+H+P) x C = Champion!';
- if(q.indexOf('kpdh')>-1) return '🤖 KPDH AI 8\nK = Knowledge\nP = Progress\nD = Development\nH = Harmony\nUniversal AI Research Platform!';
- if(q.indexOf('black hole')>-1) return '🌑 Black Hole: Alo bi palai parena! E = mc²';
- if(q.indexOf('gravity')>-1) return '⚛️ Gravity: F = G x m1 x m2 / r²';
- if(q.indexOf('calculator')>-1) return '🧮 Calculator:\na=25, b=25, ans=a+b\nprint(ans) = 50 ✅';
- if(q.indexOf('class 1')>-1) return '📚 Class 1: print("Namaskar")';
- if(q.indexOf('class 5')>-1) return '📚 Class 5: if (Marks>90): print("Champion!")';
- if(q.indexOf('class 10')>-1) return '📚 Class 10: Calculator App! a=25,b=25,ans=50';
- if(q.indexOf('class 12')>-1) return '🏆 Class 12: Job Ready! App = Website + Game + AI';
- if(q.indexOf('veda')>-1) return '🕉️ Veda = 4 ta: Rig, Sama, Yajur, Atharva';
- if(q.indexOf('gita')>-1) return '📖 Gita: Karmanye Vadhikaraste!';
- if(q.indexOf('dhana')>-1||q.indexOf('chasa')>-1) return '🌾 Dhana: Mati > Bihan > Pani > Amala!';
- if(q.indexOf('namaskar')>-1||q=='hi'||q=='hello') return '🙏 Namaskar! Mu KPDH AI 8!';
- try{if(/^[0-9+\-*/().\s]+$/.test(question) && /[+\-*/]/.test(question)){let r=eval(question); return '🧮 Mathematics\n'+question+' = '+r+' ✅'}}catch(e){}
- return '🤖 KPDH AI 8\nUniversal AI Research Platform\nTuma Prasna Database re Save!\nPachara: Gravity / Success Formula / Veda / KPDH?';
-}
-function askAI(){let q=document.getElementById('q').value.trim(); if(!q) return; addMsg(q,'me'); addToDB('chat','Q: '+q,'User: '+q); let a=aiAnswer(q); setTimeout(function(){addMsg(a,'ai'); addToDB('chat','A: '+q,a)},300); document.getElementById('q').value=''; pts+=5; up()}
+function aiAnswer(question){ let q=question.toLowerCase(); if(q.indexOf('success formula')>-1) return '🧮 SUCCESS FORMULA ⭐\nSUCCESS = (Dream + Hard Work + Practice) x Consistency\n(D+H+P) x C = Champion!'; if(q.indexOf('kpdh')>-1) return '🤖 KPDH AI 8\nK = Knowledge\nP = Progress\nD = Development\nH = Harmony\nUniversal AI Research Platform!'; if(q.indexOf('black hole')>-1) return '🌑 Black Hole: Alo bi palai parena! E = mc²'; if(q.indexOf('gravity')>-1) return '⚛️ Gravity: F = G x m1 x m2 / r²'; if(q.indexOf('calculator')>-1) return '🧮 Calculator:\na=25, b=25, ans=a+b\nprint(ans) = 50 ✅'; if(q.indexOf('class 1')>-1) return '📚 Class 1: print("Namaskar")'; if(q.indexOf('class 5')>-1) return '📚 Class 5: if (Marks>90): print("Champion!")'; if(q.indexOf('class 10')>-1) return '📚 Class 10: Calculator App! a=25,b=25,ans=50'; if(q.indexOf('class 12')>-1) return '🏆 Class 12: Job Ready! App = Website + Game + AI'; if(q.indexOf('veda')>-1) return '🕉️ Veda = 4 ta: Rig, Sama, Yajur, Atharva'; if(q.indexOf('gita')>-1) return '📖 Gita: Karmanye Vadhikaraste!'; if(q.indexOf('dhana')>-1||q.indexOf('chasa')>-1) return '🌾 Dhana: Mati > Bihan > Pani > Amala!'; if(q.indexOf('namaskar')>-1||q=='hi'||q=='hello') return '🙏 Namaskar! Mu KPDH AI 8!'; try{if(/^[0-9+\-*/().\s]+$/.test(question) && /[+\-*/]/.test(question)){let r=eval(question); return '🧮 Mathematics\n'+question+' = '+r+' ✅'}}catch(e){} return '🤖 KPDH AI 8\nUniversal AI Research Platform\nTuma Prasna Database re Save!\nPachara: Gravity / Success Formula / Veda / KPDH?'; }
+async function askAI(){ let q=document.getElementById('q').value.trim(); if(!q) return; addMsg(q,'me'); addToDB('chat','Q: '+q,'User: '+q); document.getElementById('q').value=''; pts+=5; up(); let backendAns=null; if(BACKEND_URL){ backendAns=await apiCall('/api/v1/chat','POST',{message:q,user:'guest'}); } if(backendAns && backendAns.reply){ addMsg('🌐 Backend: '+backendAns.reply,'ai'); addToDB('chat','A Backend: '+q, backendAns.reply); document.getElementById('aiSource').innerText='Source: Backend API ✅'; } else{ let a=aiAnswer(q); addMsg(a,'ai'); addToDB('chat','A Local: '+q,a); document.getElementById('aiSource').innerText='Source: Local AI'; } }
 function quickAsk(t){document.getElementById('q').value=t; askAI()}
 function addMsg(t,c){let d=document.createElement('div'); d.className='msg '+c; d.innerText=t; document.getElementById('chat').appendChild(d); document.getElementById('chat').scrollTop=9999}
-function saveNote(){let t=document.getElementById('noteTitle').value.trim(); let x=document.getElementById('noteText').value.trim(); if(!t||!x) return alert('Title + Note lekha!'); addToDB('note',t,x); document.getElementById('noteOut').innerText='✅ Note Save!'; document.getElementById('noteTitle').value=''; document.getElementById('noteText').value=''; pts+=10; up()}
+async function saveNote(){let t=document.getElementById('noteTitle').value.trim(); let x=document.getElementById('noteText').value.trim(); if(!t||!x) return alert('Title + Note lekha!'); addToDB('note',t,x); if(BACKEND_URL){ await apiCall('/api/v1/knowledge','POST',{title:t,content:x,category:'Note'}); } document.getElementById('noteOut').innerText='✅ Note Save! Backend re Bi!'; document.getElementById('noteTitle').value=''; document.getElementById('noteText').value=''; pts+=10; up()}
 function addCalc(v){document.getElementById('calc').value+=v}
 function clearCalc(){document.getElementById('calc').value=''; document.getElementById('calcOut').innerText=''}
-function doCalc(){try{let v=document.getElementById('calc').value; let r=eval(v); document.getElementById('calcOut').innerText=v+' = '+r+' ✅'; addToDB('calc',v+' = '+r,'Result: '+r); pts+=5; up()}catch(e){document.getElementById('calcOut').innerText='❌ Bhul!'}}
+async function doCalc(){ try{ let v=document.getElementById('calc').value; let r=null; if(BACKEND_URL){ let br=await apiCall('/api/v1/math/evaluate','POST',{expression:v}); if(br && br.result!==undefined) r=br.result; } if(r===null) r=eval(v); document.getElementById('calcOut').innerText=v+' = '+r+' ✅'; addToDB('calc',v+' = '+r,'Result: '+r); pts+=5; up(); }catch(e){document.getElementById('calcOut').innerText='❌ Bhul!'} }
 let typeCodes=['print("Namaskar")','a = 10 + 20','<h1>Mu Coder</h1>','if (Marks > 90)','for i in 1 to 5'];
 function newType(){curType=Math.floor(Math.random()*typeCodes.length); document.getElementById('typeCode').innerText=typeCodes[curType]; document.getElementById('typeIn').value=''; document.getElementById('typeOut').innerText=''}
 function checkTyping(){let v=document.getElementById('typeIn').value.trim(); if(v==typeCodes[curType]){pts+=20; document.getElementById('typeOut').innerText='✅ Thik! +20!'; newType()}else document.getElementById('typeOut').innerText='❌ Bhul! Thik: '+typeCodes[curType]; up()}
@@ -207,9 +210,9 @@ function startBoss(){bossIdx=0; bossScore=0; showBoss()}
 function showBoss(){if(bossIdx>=bossQs.length){document.getElementById('bossArea').innerHTML='<h2>🏆 BOSS HARIGALA! Champion!</h2>'; pts+=200; up(); return} let c=bossQs[bossIdx]; document.getElementById('bossArea').innerHTML='<div class="challenge"><h3>⚔️ BOSS '+(bossIdx+1)+' - '+c.q+'</h3>'+c.o.map(function(o,i){return '<button onclick="checkBoss('+i+')">'+o+'</button>'}).join(' ')+'</div>'}
 function checkBoss(i){if(i==bossQs[bossIdx].a){bossScore++; pts+=30; alert('✅ Boss ku Marila! +30')}else alert('❌ Boss Marila!'); document.getElementById('bossScore').innerText=bossScore; bossIdx++; showBoss(); up()}
 function makeCert(){let n=document.getElementById('cn').value||'KPDH Student'; document.getElementById('co').innerText=n; document.getElementById('cp').innerText=pts; document.getElementById('cl').innerText=document.getElementById('lvl').innerText; document.getElementById('certClass').innerText=curClass; document.getElementById('cb').style.display='block'}
-function showDB(f){curDBFilter=f; let db=getDB(); if(f!='all') db=db.filter(function(x){return x.type==f}); let el=document.getElementById('dbList'); if(!db.length){el.innerHTML='<p>Database Khali! AI ku Pachara, Note lekha!</p>'}else{el.innerHTML='<table><tr><th>Type</th><th>Title</th><th>Time</th><th>Del</th></tr>'+db.slice(0,50).map(function(r){return '<tr><td>'+r.type+'</td><td>'+r.title.substring(0,40)+'</td><td>'+r.time+'</td><td><button onclick="delOne('+r.id+')" style="padding:4px 8px">❌</button></td></tr>'}).join('')+'</table>'} document.getElementById('dbRaw').innerText='Total: '+getDB().length+' | Last: '+new Date().toLocaleString('en-IN')}
+function showDB(f){curDBFilter=f; let db=getDB(); if(f!='all') db=db.filter(function(x){return x.type==f}); let el=document.getElementById('dbList'); if(!db.length){el.innerHTML='<p>Database Khali! AI ku Pachara, Note lekha!</p>'}else{el.innerHTML='<table><tr><th>Type</th><th>Title</th><th>Time</th><th>Del</th></tr>'+db.slice(0,50).map(function(r){return '<tr><td>'+r.type+'</td><td>'+r.title.substring(0,40)+'</td><td>'+r.created+'</td><td><button onclick="delOne('+r.id+')" style="padding:4px 8px">❌</button></td></tr>'}).join('')+'</table>'} document.getElementById('dbRaw').innerText='Total: '+getDB().length+' | Last: '+new Date().toLocaleString('en-IN')}
 function delOne(id){let db=getDB().filter(function(x){return x.id!=id}); saveDB(db); showDB(curDBFilter)}
-function searchDB(){let q=document.getElementById('dbSearch').value.toLowerCase(); let db=getDB().filter(function(x){return (x.title+x.data).toLowerCase().indexOf(q)>-1}); document.getElementById('dbList').innerHTML=db.length?db.map(function(r){return '<div class="card" style="margin:6px 0"><b>'+r.type+' - '+r.title+'</b><br>'+r.data+'<br><small>'+r.time+'</small></div>'}).join(''):'<p>Milila Nahin!</p>'}
+function searchDB(){let q=document.getElementById('dbSearch').value.toLowerCase(); let db=getDB().filter(function(x){return (x.title+x.data).toLowerCase().indexOf(q)>-1}); document.getElementById('dbList').innerHTML=db.length?db.map(function(r){return '<div class="card" style="margin:6px 0"><b>'+r.type+' - '+r.title+'</b><br>'+r.data+'<br><small>'+r.created+'</small></div>'}).join(''):'<p>Milila Nahin!</p>'}
 function clearDB(){if(!confirm('Sabu Delete?')) return; localStorage.removeItem('kpdh_db'); showDB('all'); updateStats()}
 function exportData(){let data={app:'KPDH AI 8',points:pts,exported:new Date().toLocaleString('en-IN'),database:getDB()}; let w=window.open(''); w.document.write('<pre>'+JSON.stringify(data,null,2)+'</pre>'); alert('📤 Export Heigala!')}
 function backupData(){addToDB('game','Backup','Backup '+new Date().toLocaleString('en-IN')); alert('💾 Backup Heigala!'); pts+=10; up()}
@@ -244,7 +247,8 @@ function finishExam(){ clearInterval(examTimer); let per=Math.round(examRight/20
 let deferredPrompt=null;
 window.addEventListener('beforeinstallprompt',function(e){e.preventDefault(); deferredPrompt=e; document.getElementById('installBtn').style.display='inline-block'});
 document.getElementById('installBtn').onclick=function(){if(deferredPrompt) deferredPrompt.prompt(); else alert('Chrome 3 Dot > Add to Home Screen!')};
-renderClasses(); selectClass(1); renderChallenge(); renderDebug(); newType(); renderFarm(); filterRes('All'); renderSkill(SKILLS); renderBlog(BLOGS); showExample('html'); up(); updateStats();
+if(BACKEND_URL){ document.getElementById('backendUrl').value=BACKEND_URL; document.getElementById('backendUrl2').value=BACKEND_URL; }
+renderClasses(); selectClass(1); renderChallenge(); renderDebug(); newType(); renderFarm(); filterRes('All'); renderSkill(SKILLS); renderBlog(BLOGS); showExample('html'); up(); updateStats(); testBackend();
 </script>
 </body>
 </html>
