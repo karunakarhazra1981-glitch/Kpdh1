@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>KPDH - Notes + Food + Google</title>
+<title>KPDH - Baisinga Food + Notes</title>
 <style>
 *{box-sizing:border-box} body{margin:0;font-family:Arial;background:#f1f5f9;padding:12px}
 .top{background:#0f172a;color:#fff;padding:14px;border-radius:14px}
@@ -15,114 +15,27 @@ button{padding:10px 14px;border:0;border-radius:10px;font-weight:bold;cursor:poi
 .food{display:flex;justify-content:space-between;align-items:center;padding:10px;border-bottom:1px solid #eee}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
 .tile{background:#f8fafc;border-radius:12px;padding:14px;text-align:center;font-weight:bold}
+.badge{background:#fef3c7;color:#92400e;padding:4px 8px;border-radius:20px;font-size:12px;font-weight:bold}
 </style>
 </head>
 <body>
-
-<div class="top">
-<h1>Notes App</h1>
-<p>Notes • Science • Jobs • Food • Google</p>
-</div>
-
-<!-- GOOGLE SEARCH -->
-<div class="card">
-<h3 style="margin:0">🔍 Google Search</h3>
-<input id="gSearch" placeholder="Google re khoja... ex: Biryani recipe">
-<button class="blue" onclick="googleSearch()">Google Search</button>
-</div>
-
-<!-- BACKEND -->
-<div class="card">
-<h3 style="margin:0">🔗 Backend</h3>
-<input id="backendUrl" value="https://kpdh-backend.onrender.com" placeholder="Backend URL">
-<button class="green" onclick="saveBackend()">BACKEND JODO</button>
-<p id="backendStatus" style="font-size:13px;color:green"></p>
-</div>
-
-<!-- FOOD DELIVERY -->
-<div class="card">
-<h3 style="margin:0">🍔 Food Delivery - Local</h3>
-<p style="font-size:13px;color:#666">Bhubaneswar • 30-40 min • Cash / UPI</p>
-<div id="foodList">Loading menu...</div>
-<div id="myOrders" style="margin-top:10px"></div>
-<button class="blue" onclick="loadFood()">🔄 Menu Refresh</button>
-</div>
-
-<!-- QUICK MENU -->
-<div class="card">
-<h3 style="margin:0">Quick Menu</h3>
-<div class="grid">
-<div class="tile">📚 Study</div>
-<div class="tile">🔬 Science</div>
-<div class="tile">💼 Jobs</div>
-<div class="tile">💻 Coding</div>
-</div>
-</div>
-
-<!-- NOTES -->
-<div class="card">
-<h3 style="margin:0">📝 My Notes</h3>
-<input id="noteInput" placeholder="Note lekha...">
-<button class="blue" onclick="addNote()">+ Add Note</button>
-<div id="noteList"></div>
-</div>
-
+<div class="top"><h1>Notes App</h1><p>Notes • Science • Jobs • Food</p><p>📍 Baisinga, Mayurbhanj • Food Delivery</p></div>
+<div class="card"><h3 style="margin:0">🔍 Google Search</h3><input id="gSearch" placeholder="Google re khoja..."><button class="blue" onclick="googleSearch()">Google Search</button></div>
+<div class="card"><h3 style="margin:0">🔗 Backend</h3><input id="backendUrl" value="https://kpdh-backend.onrender.com"><button class="green" onclick="saveBackend()">BACKEND JODO</button><p id="backendStatus" style="font-size:13px;color:green"></p></div>
+<div class="card"><h3 style="margin:0">🍔 Food Delivery - Baisinga</h3><p><span class="badge">📍 Baisinga</span> <span class="badge">🛵 30-40 min</span> <span class="badge">💵 Cash / UPI</span></p><div id="foodList">Loading...</div><div id="myOrders"></div><button class="blue" onclick="loadFood()">🔄 Menu Refresh</button></div>
+<div class="card"><h3 style="margin:0">Quick Menu</h3><div class="grid"><div class="tile">📚 Study</div><div class="tile">🔬 Science</div><div class="tile">💼 Jobs</div><div class="tile">💻 Coding</div></div></div>
+<div class="card"><h3 style="margin:0">📝 My Notes</h3><input id="noteInput" placeholder="Note lekha..."><button class="blue" onclick="addNote()">+ Add Note</button><div id="noteList"></div></div>
 <script>
 let BACKEND = localStorage.getItem('kpdh_backend') || 'https://kpdh-backend.onrender.com';
 document.getElementById('backendUrl').value = BACKEND;
-
-function googleSearch(){
-  let q = document.getElementById('gSearch').value;
-  if(!q) return;
-  window.open('https://www.google.com/search?q=' + encodeURIComponent(q), '_blank');
-}
+function googleSearch(){ let q=document.getElementById('gSearch').value; if(!q) return; window.open('https://www.google.com/search?q='+encodeURIComponent(q),'_blank'); }
 document.getElementById('gSearch').addEventListener('keydown', e=>{ if(e.key==='Enter') googleSearch(); });
-
-function saveBackend(){
-  let v = document.getElementById('backendUrl').value.trim();
-  localStorage.setItem('kpdh_backend', v);
-  BACKEND = v;
-  document.getElementById('backendStatus').innerText = 'Backend Connected ✅ ' + v;
-  loadFood();
-}
-
-async function loadFood(){
-  let box = document.getElementById('foodList');
-  try{
-    let r = await fetch(BACKEND + '/api/menu');
-    let menu = await r.json();
-    if(!menu.length){ box.innerHTML='Menu khali achi'; return; }
-    box.innerHTML = menu.map(m=>`
-      <div class="food">
-        <span><b>${m.name}</b><br><small>₹${m.price} • ${m.category||'Food'}</small></span>
-        <button class="green" onclick="orderFood('${m.name}',${m.price})">Order</button>
-      </div>`).join('');
-  }catch(e){ box.innerHTML='Backend OFF achi. BACKEND JODO dabaa, 30 sec apekhya kara.'; }
-}
-
-async function orderFood(name,price){
-  let cname = prompt('Tuma Naam?') || 'Local Customer';
-  let phone = prompt('Phone Number?') || '0000000000';
-  try{
-    await fetch(BACKEND + '/api/orders',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({item:name,price:price,name:cname,phone:phone})});
-    alert(name + ' Order Heigala! 🎉');
-    document.getElementById('myOrders').innerHTML += `<p>✅ ${name} - ₹${price} - Ordered</p>`;
-  }catch(e){ alert('Order Fail - Backend ON kara'); }
-}
-
-function addNote(){
-  let v = document.getElementById('noteInput').value;
-  if(!v) return;
-  let notes = JSON.parse(localStorage.getItem('notes')||'[]');
-  notes.push(v); localStorage.setItem('notes',JSON.stringify(notes));
-  document.getElementById('noteInput').value=''; showNotes();
-}
-function showNotes(){
-  let notes = JSON.parse(localStorage.getItem('notes')||'[]');
-  document.getElementById('noteList').innerHTML = notes.map(n=>`<p>• ${n}</p>`).join('');
-}
-showNotes();
-loadFood();
+function saveBackend(){ let v=document.getElementById('backendUrl').value.trim(); localStorage.setItem('kpdh_backend',v); BACKEND=v; document.getElementById('backendStatus').innerText='Backend Connected ✅ '+v; loadFood(); }
+async function loadFood(){ let box=document.getElementById('foodList'); try{ let r=await fetch(BACKEND+'/api/menu'); let menu=await r.json(); box.innerHTML=menu.map(m=>`<div class="food"><span><b>${m.name}</b><br><small>₹${m.price} • ${m.category||'Food'}</small></span><button class="green" onclick="orderFood('${m.name}',${m.price})">Order</button></div>`).join(''); }catch(e){ box.innerHTML='Backend OFF achi. BACKEND JODO dabaa'; } }
+async function orderFood(name,price){ let cname=prompt('Tuma Naam?')||'Baisinga Customer'; let phone=prompt('Phone?')||'0000000000'; let address=prompt('Address?')||'Baisinga, Mayurbhanj'; try{ await fetch(BACKEND+'/api/orders',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({item:name,price:price,name:cname,phone:phone,address:address})}); alert(name+' Order Heigala! 🎉'); document.getElementById('myOrders').innerHTML+=`<p>✅ ${name} - ₹${price}</p>`; }catch(e){ alert('Order Fail'); } }
+function addNote(){ let v=document.getElementById('noteInput').value; if(!v) return; let n=JSON.parse(localStorage.getItem('notes')||'[]'); n.push(v); localStorage.setItem('notes',JSON.stringify(n)); document.getElementById('noteInput').value=''; showNotes(); }
+function showNotes(){ let n=JSON.parse(localStorage.getItem('notes')||'[]'); document.getElementById('noteList').innerHTML=n.map(x=>`<p>• ${x}</p>`).join(''); }
+showNotes(); loadFood();
 </script>
 </body>
 </html>
