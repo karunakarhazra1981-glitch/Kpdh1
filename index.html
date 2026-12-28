@@ -1,62 +1,71 @@
-<!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>KPDH SKILL GAMES</title>
-<style>*{box-sizing:border-box}body{font-family:Arial;background:linear-gradient(180deg,#1a0033,#4a00e0,#ff6f00);margin:0;padding:10px;color:#fff}header{background:rgba(255,255,255,.15);padding:18px;border-radius:20px;text-align:center;border:2px solid #ffffff55}.logo{width:100px;height:100px;border-radius:50%;border:4px solid gold;object-fit:cover;box-shadow:0 0 20px gold}.card{background:#fff;color:#111;padding:16px;border-radius:20px;margin:12px 0;box-shadow:0 8px 20px #0005}button{background:linear-gradient(135deg,#6a1b9a,#ff6f00);color:#fff;border:0;padding:12px 16px;border-radius:12px;margin:4px;font-size:15px;font-weight:bold}button:active{transform:scale(.95)}.o{background:linear-gradient(135deg,#ff6f00,#ffcc00)}.g{background:linear-gradient(135deg,#00c853,#00e676)}.b{background:linear-gradient(135deg,#1565c0,#00b0ff)}input,select{width:92%;padding:12px;margin:5px 0;border-radius:12px;border:2px solid #ddd;font-size:16px}.field{width:52px;height:52px;font-size:28px;border-radius:10px;border:2px solid #8d6e63;background:#8d6e63}.ans{background:#fffbe6;padding:12px;border-radius:12px;border-left:5px solid gold}.bar{height:14px;background:#ddd;border-radius:10px;overflow:hidden}.fill{height:100%;background:linear-gradient(90deg,#00e676,#ffcc00);width:0%}</style></head>
+<!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>KPDH VR FARM</title>
+<style>*{box-sizing:border-box}body{font-family:Arial;background:linear-gradient(180deg,#0a2a00,#2e7d32,#87ceeb);margin:0;padding:10px;color:#fff}header{background:rgba(0,0,0,.4);padding:16px;border-radius:20px;text-align:center;border:2px solid gold}.logo{width:90px;height:90px;border-radius:50%;border:4px solid gold;object-fit:cover}.card{background:#fff;color:#111;padding:16px;border-radius:20px;margin:12px 0;box-shadow:0 8px 20px #0005}button{background:linear-gradient(135deg,#6a1b9a,#ff6f00);color:#fff;border:0;padding:13px 18px;border-radius:12px;margin:4px;font-size:16px;font-weight:bold}button:active{transform:scale(.95)}.o{background:linear-gradient(135deg,#ff6f00,#ffcc00)}.g{background:linear-gradient(135deg,#00c853,#00e676)}.b{background:linear-gradient(135deg,#1565c0,#00b0ff)}input,select{width:92%;padding:12px;margin:5px 0;border-radius:12px;border:2px solid #ddd;font-size:16px}
+.vr-view{background:linear-gradient(180deg,#87ceeb 0%,#87ceeb 35%,#7cb342 35%,#5a3d1a 65%,#4a2f0f 100%);border-radius:20px;padding:16px;min-height:260px;position:relative;overflow:hidden;border:4px solid #4a2f0f}
+.sun{position:absolute;top:12px;right:16px;font-size:48px;animation:spin 10s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.cloud{position:absolute;top:14px;left:20px;font-size:32px;animation:move 8s infinite alternate}@keyframes move{from{left:10px}to{left:120px}}
+.soil{width:100%;height:110px;background:radial-gradient(circle at 30% 30%,#8d6e63,#5d4037);border-radius:20px;margin-top:70px;position:relative;display:flex;align-items:center;justify-content:center;font-size:52px;box-shadow:inset 0 8px 16px #0008}
+.hole{animation:dig .4s infinite}@keyframes dig{0%,100%{transform:translateY(0) rotate(0)}25%{transform:translateY(-4px) rotate(-3deg)}75%{transform:translateY(2px) rotate(3deg)}}
+.seedFly{animation:seed .8s ease}@keyframes seed{0%{transform:translateY(-60px) scale(.5);opacity:0}100%{transform:translateY(0) scale(1);opacity:1}}
+.waterDrop{animation:rain .5s infinite}@keyframes rain{0%{transform:translateY(-20px)}100%{transform:translateY(20px)}}
+.grow{animation:grow 1s ease}@keyframes grow{0%{transform:scale(.2)}100%{transform:scale(1)}}
+.hand{font-size:44px;animation:handMove 1s infinite alternate}@keyframes handMove{from{transform:translateX(-8px)}to{transform:translateX(8px)}}
+.ans{background:#fffbe6;padding:12px;border-radius:12px;border-left:5px solid gold}.field{width:54px;height:54px;font-size:30px;border-radius:10px;border:2px solid #5d4037;background:#8d6e63}</style></head>
 <body>
-<header><img src="logo.jpg" class="logo" onerror="this.src='https://via.placeholder.com/100?text=KPDH'"><h1>👑 KPDH SKILL GAMES</h1><p>🚜 Farming + ✂️ Tailoring + 💻 Coding + 🏠 Repair</p><p>⭐ Points: <b id="pts">0</b> | 💰 Paisa: Rs <b id="money">100</b> | 🏅 <b id="lvl">Beginner</b></p><div class="bar" style="background:#ffffff44"><div class="fill" id="prog"></div></div></header>
+<header><img src="logo.jpg" class="logo" onerror="this.src='https://via.placeholder.com/90?text=KPDH'"><h1>🥽 KPDH VR FARM</h1><p>Virtual Reality jemiti - Hata re Kaam Kara!</p><p>⭐ Points: <b id="pts">0</b> | 💰 Paisa: Rs <b id="money">100</b> | 🌱 Amala: <b id="harvest">0</b></p></header>
 
-<!-- FARMING -->
-<div class="card"><h2>🚜 3D FARMING GAME</h2><p>Tuma Khet: Bihan Bua -> Pani Dia -> Amala Kata -> Bika!</p><p>🌱 Bihan: <select id="seed"><option value="🌾">🌾 Dhana - Rs 10</option><option value="🥔">🥔 Alu - Rs 15</option><option value="🧅">🧅 Piaja - Rs 20</option><option value="🍅">🍅 Tomato - Rs 25</option></select> | Tool: <b id="tool">🌱 Bua</b></p><p><button class="g" onclick="setTool('plant')">🌱 BUA</button><button class="b" onclick="setTool('water')">💧 PANI</button><button class="o" onclick="setTool('harvest')">🌾 KATA</button></p><div id="farm" style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;max-width:240px;margin:auto"></div><p id="farmOut" class="ans" style="display:none"></p><p>Amala: <b id="harvestCount">0</b> | Bazar Dama: Rs <b id="earn">0</b></p><button class="o" onclick="sellHarvest()">💰 BAZAR RE BIKA</button></div>
+<div class="card"><h2>🥽 VR FARM - LIVE VIEW</h2>
+<div class="vr-view"><div class="sun">☀️</div><div class="cloud">☁️ ☁️</div><p style="text-align:center;font-weight:bold;text-shadow:1px 1px #000">🌤️ Aji Pag: Khara ☀️ | Mati: <span id="soilStatus">Sukhi</span></p><div class="soil" id="vrSoil"><span id="vrPlant">🟫 Mati</span></div><p id="vrHand" style="text-align:center;font-size:34px">🧑‍🌾 👇</p><p id="vrMsg" style="text-align:center;background:rgba(255,255,255,.9);color:#111;padding:8px;border-radius:10px;font-weight:bold">Pahale Bihan Bachau, Pache Khet re Kaam Kara!</p></div>
+<p>Bihan Bachau: <select id="seed"><option value="🌾">🌾 Dhana - Rs 10 - 120 Dina</option><option value="🥔">🥔 Alu - Rs 15 - 90 Dina</option><option value="🧅">🧅 Piaja - Rs 20 - 100 Dina</option><option value="🍅">🍅 Tomato - Rs 25 - 80 Dina</option><option value="🌽">🌽 Makaa - Rs 30 - 110 Dina</option></select></p>
+<div style="text-align:center">
+<button class="o" onclick="vrDig()">⛏️ 1. MATI KHOLA</button>
+<button class="g" onclick="vrSow()">🌱 2. BIHAN BUA</button>
+<button class="b" onclick="vrWater()">💧 3. PANI DIA</button>
+<button onclick="vrGrow()">🌞 4. BADHAU</button>
+<button class="o" onclick="vrHarvest()">🌾 5. AMALA KATA</button>
+</div><p id="vrOut" class="ans" style="display:none"></p></div>
 
-<!-- TAILORING -->
-<div class="card"><h2>✂️ TAILORING SKILL GAME</h2><p>Order: <b id="order">Shirt - Mapa 32</b> | Tuma Silaai: <b id="tailorScore">0</b></p><p>Step 1 - Mapa: <input id="mapa" type="number" placeholder="Mapa lekha - ex: 32"><button onclick="checkMapa()">📏 MAPA CHECK</button></p><p>Step 2 - Kata: <button onclick="cutGame()">✂️ KATA</button> <span id="cutOut"></span></p><p>Step 3 - Silaai Game: Button ku thik samayare dabaa!</p><div id="stitchArea" style="text-align:center;background:#f3e5f5;padding:14px;border-radius:12px"><p id="stitchMsg">Silaai Arambha kariba?</p><button class="g" onclick="startStitch()">🧵 SILAAI ARAMBHA</button><div id="stitchBtn" style="display:none"><button class="o" style="font-size:30px;padding:20px" onclick="doStitch()">🧵 TAP!</button></div><p>Stitch: <b id="stitchCount">0</b>/10</p></div><p id="tailorOut" class="ans" style="display:none"></p></div>
+<div class="card"><h2>🚜 VR KHET - 8 Plot</h2><p>Plot dabaa - Sei Plot re Kaam Heba! Tool Upara ru Bachau.</p><p>Tool: <b id="tool">⛏️ Khola</b> | <button onclick="setTool('dig')">⛏️ Khola</button><button class="g" onclick="setTool('sow')">🌱 Bua</button><button class="b" onclick="setTool('water')">💧 Pani</button><button class="o" onclick="setTool('harvest')">🌾 Kata</button></p><div id="farm" style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;max-width:260px;margin:auto"></div><p>Bazar: <button class="o" onclick="sellAll()">💰 SABU BIKA - Rs <span id="earn">0</span></button></p></div>
 
-<!-- CODING -->
-<div class="card"><h2>💻 CODING LEARNING GAME</h2><p>Level: <b id="codeLvl">1</b> | Code Points: <b id="codePts">0</b></p><div id="codeQ" style="background:#111;color:#0f0;padding:14px;border-radius:12px;font-family:monospace;font-size:16px"></div><div id="codeOpt"></div><p id="codeOut"></p><button class="b" onclick="nextCode()">⏭️ NEXT LEVEL</button><p>💡 Tip: Code = Computer ku Nirdesh Deba!</p></div>
+<div class="card"><h2>✂️ VR TAILORING</h2><p>🧵 Kapada: <span id="cloth">⬜ Dhala Kapada</span></p><p><button onclick="vrTailor('measure')">📏 MAPA NIA</button><button onclick="vrTailor('cut')">✂️ KATA</button><button onclick="vrTailor('stitch')">🧵 SILAAI</button><button onclick="vrTailor('press')">♨️ PRESS</button></p><div id="tailorView" style="text-align:center;font-size:56px;background:#f3e5f5;padding:16px;border-radius:12px">👕❓</div><p id="tailorOut" class="ans" style="display:none"></p></div>
 
-<!-- HOUSE REPAIR -->
-<div class="card"><h2>🏠 HOUSE REPAIR GAME</h2><p>Ghara re 4 ta kharab achi - Sabu thik kara!</p><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;text-align:center"><div style="background:#e3f2fd;padding:12px;border-radius:12px"><p id="r1">💧 Nal Leak!<br>🚰💦</p><button class="b" onclick="fixHouse('r1','💧 Nal Thik! +20')">🔧 THIK KARA</button></div><div style="background:#fff3e0;padding:12px;border-radius:12px"><p id="r2">💡 Light Band!</p><button class="o" onclick="fixHouse('r2','💡 Light Jalila! +20')">🔧 THIK KARA</button></div><div style="background:#f3e5f5;padding:12px;border-radius:12px"><p id="r3">🚪 Kabaat Bhanga!</p><button onclick="fixHouse('r3','🚪 Kabaat Thik! +20')">🔧 THIK KARA</button></div><div style="background:#e8f5e9;padding:12px;border-radius:12px"><p id="r4">🎨 Rong Uthigala!</p><button class="g" onclick="fixHouse('r4','🎨 Nua Rong! +20')">🎨 RONG KARA</button></div></div><p>Repair Score: <b id="repairScore">0</b>/4 | <span id="repairOut"></span></p><button onclick="resetHouse()">🔄 NUA GHARA</button></div>
+<div class="card"><h2>🏠 VR HOUSE REPAIR</h2><p>🏠 Ghara: <span id="houseView" style="font-size:40px">🏠💧💡🚪</span></p><p><button class="b" onclick="vrRepair('nal')">🔧 NAL</button><button class="o" onclick="vrRepair('light')">💡 LIGHT</button><button onclick="vrRepair('door')">🚪 KABAAT</button><button class="g" onclick="vrRepair('paint')">🎨 RONG</button></p><p id="repairOut" class="ans" style="display:none"></p></div>
 
-<!-- MORE SKILLS -->
-<div class="card"><h2>✨ AU SKILL GAMES</h2><button onclick="moreSkill('Mobile')">📱 Mobile Repair</button><button onclick="moreSkill('Beauty')">💄 Beauty</button><button onclick="moreSkill('Cook')">🍳 Cooking</button><button onclick="moreSkill('Electric')">⚡ Electric</button><p id="moreOut" class="ans" style="display:none"></p></div>
+<div class="card"><h2>💻 VR CODING</h2><p>👨‍💻 Code: <span id="codeView">⌨️</span></p><button onclick="vrCode()">💻 CODE LIKHA</button><p id="codeOut" class="ans" style="display:none"></p></div>
 
-<div class="card"><h2>💬 AI BRAIN</h2><input id="q1" placeholder="Farming? Tailoring? Coding?"><button onclick="ask()">🧠 PACHARA</button><p id="a1" class="ans" style="display:none"></p></div>
-
-<div class="card" style="text-align:center;background:linear-gradient(135deg,#6a1b9a,#ff6f00);color:#fff"><h2>🏆 Skill Master!</h2><p>Sikha + Khela + Paisa Kamau!</p><p>🙏 Jay Jagannath!</p></div>
+<div class="card" style="text-align:center;background:linear-gradient(135deg,#6a1b9a,#ff6f00);color:#fff"><h2>🥽 VR MASTER!</h2><p>Hata re Kaam Sikha - Jibana re Kaam Deba!</p><p>🙏 Jay Jagannath!</p></div>
 
 <script>
-let pts=0,money=100,earn=0,harvest=0;
-function up(){document.getElementById('pts').innerText=pts;document.getElementById('money').innerText=money;document.getElementById('lvl').innerText=pts<100?'Beginner':pts<300?'Skilled':pts<600?'Expert':'🏆 Master';document.getElementById('prog').style.width=Math.min(pts/6,100)+'%'}
-// FARMING
-let tool='plant',farmState=Array(16).fill('🟫');
-function setTool(t){tool=t;document.getElementById('tool').innerText=t=='plant'?'🌱 Bua':t=='water'?'💧 Pani':'🌾 Kata'}
-function renderFarm(){document.getElementById('farm').innerHTML=farmState.map((s,i)=>'<button class="field" onclick="clickField('+i+')">'+s+'</button>').join('')}
-function clickField(i){let seed=document.getElementById('seed').value;let out=document.getElementById('farmOut');out.style.display='block';
-if(tool=='plant'){if(farmState[i]!='🟫')return;farmState[i]='🌱';out.innerText='🌱 Bihan bua gala! Ebe Pani dia!';}
-if(tool=='water'){if(farmState[i]=='🌱'){farmState[i]='🌿';out.innerText='💧 Pani deigala! Gacha badhuchi...';}else if(farmState[i]=='🌿'){farmState[i]=seed;out.innerText='🎉 Gacha bada heigala! '+seed+' heigala! Ebe Kata!';}else out.innerText='Pahale Bihan bua!'}
-if(tool=='harvest'){if(['🌾','🥔','🧅','🍅'].includes(farmState[i])){harvest++;earn+=30;farmState[i]='🟫';pts+=20;out.innerText='🌾 Amala katila! +20 Points! Bazar re bika!';}else out.innerText='Gacha bada heini! Pani dia!'}
-document.getElementById('harvestCount').innerText=harvest;document.getElementById('earn').innerText=earn;renderFarm();up()}
-function sellHarvest(){if(earn==0)return alert('Pahale Amala kata!');money+=earn;alert('💰 Bikri Heigala! +Rs '+earn);earn=0;document.getElementById('earn').innerText=0;up()}
-// TAILORING
-let tailorScore=0,orderMapa=32;
-function checkMapa(){let v=Number(document.getElementById('mapa').value);let b=document.getElementById('tailorOut');b.style.display='block';if(v==orderMapa){tailorScore+=20;pts+=20;b.innerText='✅ Mapa Thik! +20! Ebe Kata!'}else b.innerText='❌ Bhul! Thik Mapa: 32. Aau thare chesta kara!';up()}
-function cutGame(){let b=document.getElementById('cutOut');let ok=Math.random()>0.3;if(ok){tailorScore+=20;pts+=20;b.innerText='✅ Kata Thik! +20!'}else b.innerText='❌ Kata banka heigala! Aau thare!';up()}
-let stitch=0,stitchTimer=null;
-function startStitch(){stitch=0;document.getElementById('stitchCount').innerText=0;document.getElementById('stitchMsg').innerText='Jaldi! 10 thara TAP kara!';document.getElementById('stitchBtn').style.display='block';}
-function doStitch(){stitch++;document.getElementById('stitchCount').innerText=stitch;if(stitch>=10){document.getElementById('stitchBtn').style.display='none';document.getElementById('stitchMsg').innerText='🎉 Silaai Sari gala!';let b=document.getElementById('tailorOut');b.style.display='block';b.innerText='🏆 SHIRT READY! Tume Tailor Master! +50 Points! Customer khusi!';tailorScore+=50;pts+=50;up();}}
-// CODING
-let codeQs=[{q:'// Computer ku kahiba?<br>print("Namaskar")<br>Eha kan kariba?',o:['Namaskar Lekhiba','Gaan Gaiba','Khela Kheliba'],a:0,ex:'print() mane Lekhiba!'},
-{q:'x = 5 + 5<br>x ra mulya kan?',o:['10','55','5'],a:0,ex:'5+5=10. x re 10 achi!'},
-{q:'if (Paisa > 100)<br>  Bika!<br>Kebe bikiba?',o:['Paisa 100 ru adhika hele','Sabubele','Kebe nuhen'],a:0,ex:'if mane JADI! Sarta thik hele kaam heba!'},
-{q:'HTML re <h1> kan?',o:['Bada Lekha','Chhota Lekha','Photo'],a:0,ex:'<h1> = Sabuthu Bada Heading!'},
-{q:'Loop mane kan?',o:['Barambar kaam','Thare kaam','Banda'],a:0,ex:'Loop = Eka kaam barambar!'}];
-let codeIdx=0,codePts=0;
-function renderCode(){let c=codeQs[codeIdx];document.getElementById('codeLvl').innerText=codeIdx+1;document.getElementById('codeQ').innerHTML=c.q;document.getElementById('codeOpt').innerHTML=c.o.map((o,i)=>'<button onclick="checkCode('+i+')">'+o+'</button>').join(' ');document.getElementById('codeOut').innerText=''}
-function checkCode(i){let c=codeQs[codeIdx];if(i==c.a){codePts+=20;pts+=20;document.getElementById('codeOut').innerText='✅ Thik! '+c.ex+' +20'}else document.getElementById('codeOut').innerText='❌ Bhul! '+c.ex;document.getElementById('codePts').innerText=codePts;up()}
-function nextCode(){codeIdx=(codeIdx+1)%codeQs.length;renderCode()}
-// HOUSE REPAIR
-let repairScore=0,fixed={};
-function fixHouse(id,msg){if(fixed[id])return;fixed[id]=1;repairScore++;document.getElementById(id).innerHTML='✅ '+msg;document.getElementById('repairScore').innerText=repairScore;pts+=20;if(repairScore==4)document.getElementById('repairOut').innerText='🏆 Ghara Pura Thik! Tume Repair Master!';up()}
-function resetHouse(){repairScore=0;fixed={};document.getElementById('r1').innerHTML='💧 Nal Leak!<br>🚰💦';document.getElementById('r2').innerHTML='💡 Light Band!';document.getElementById('r3').innerHTML='🚪 Kabaat Bhanga!';document.getElementById('r4').innerHTML='🎨 Rong Uthigala!';document.getElementById('repairScore').innerText=0;document.getElementById('repairOut').innerText=''}
-function moreSkill(s){let m={'Mobile':'📱 Mobile Repair: 1. Battery dekha 2. Charging pin safa 3. Restart - 80% samasya thik!','Beauty':'💄 Beauty: Haladi + Besan + Dudha = Gora Mukha Pack! Daily 10 min!','Cook':'🍳 Cooking: Pani garama, Tel, Piaja, Haladi, Luna - Dalma Ready!','Electric':'⚡ Electric: Pahale Switch banda! Tar dekha, Tape lagau, Test kara - Sabdhana!'};let b=document.getElementById('moreOut');b.style.display='block';b.innerText=m[s];pts+=10;up()}
-function ask(){let q=document.getElementById('q1').value.toLowerCase();let a='Bahut bhala!';if(q.includes('farm'))a='🚜 Farming: Bihan bua -> Pani dia -> 120 dina pare amala!';if(q.includes('tailor'))a='✂️ Tailoring: Mapa -> Kata -> Silaai -> Press = Shirt Ready!';if(q.includes('cod'))a='💻 Coding: Computer ku nirdesh deba. print() = Lekhiba, if = Jadi';if(q.includes('house')||q.includes('repair'))a='🏠 Repair: Pahale kharab khoja, pache tool dhara, thik kara!';let b=document.getElementById('a1');b.style.display='block';b.innerText=a;pts+=5;up()}
-renderFarm();renderCode();up();
+let pts=0,money=100,harvest=0,earn=0,vrStep=0,vrCrop='';
+function up(){document.getElementById('pts').innerText=pts;document.getElementById('money').innerText=money;document.getElementById('harvest').innerText=harvest;document.getElementById('earn').innerText=earn}
+function showOut(id,txt){let b=document.getElementById(id);b.style.display='block';b.innerText=txt}
+// VR FARM MAIN
+function vrDig(){let s=document.getElementById('vrSoil');s.classList.add('hole');document.getElementById('vrPlant').innerText='🕳️ Garta!';document.getElementById('vrHand').innerText='⛏️ 🧑‍🌾';document.getElementById('vrMsg').innerText='⛏️ Mati kholuchi... Garta heigala!';setTimeout(()=>{s.classList.remove('hole');vrStep=1;showOut('vrOut','✅ Step 1 Sari gala! Garta ready! Ebe Bihan Bua!');pts+=10;up()},800)}
+function vrSow(){if(vrStep<1)return alert('Pahale Mati Khola!');let seed=document.getElementById('seed').value;vrCrop=seed;let p=document.getElementById('vrPlant');p.classList.add('seedFly');p.innerText='🌱 Bihan!';document.getElementById('vrHand').innerText='✋ 🌱';document.getElementById('vrMsg').innerText='🌱 Bihan bua gala! Hata re bihan pakaila jemiti!';setTimeout(()=>{p.classList.remove('seedFly');vrStep=2;showOut('vrOut','✅ Step 2! Bihan bua gala! Ebe Pani dia!');pts+=10;up()},800)}
+function vrWater(){if(vrStep<2)return alert('Pahale Bihan Bua!');document.getElementById('vrPlant').innerText='💧🌱💧';document.getElementById('vrHand').innerText='🪣 💧';document.getElementById('vrMsg').innerText='💧 Pani paduchi... Mati oda heigala!';document.getElementById('soilStatus').innerText='Oda 💧';setTimeout(()=>{document.getElementById('vrPlant').innerText='🌿 Chara!';vrStep=3;showOut('vrOut','✅ Step 3! Chara baharila! Ebe Surya re Badhau!');pts+=10;up()},1000)}
+function vrGrow(){if(vrStep<3)return alert('Pahale Pani Dia!');let p=document.getElementById('vrPlant');p.classList.add('grow');p.innerText='🌿🌿🌿';document.getElementById('vrMsg').innerText='🌞 Gacha badhuchi... Bada heuchi...';setTimeout(()=>{p.classList.remove('grow');p.innerText=vrCrop+' Ready!';vrStep=4;showOut('vrOut','🎉 Step 4! Gacha Pura Bada! Ebe Amala Kata!');pts+=10;up()},1000)}
+function vrHarvest(){if(vrStep<4)return alert('Pahale Gacha Badhau!');document.getElementById('vrPlant').innerText='🟫 Mati';document.getElementById('vrMsg').innerText='🌾 Amala katila! Bazar ku neba!';harvest++;earn+=40;pts+=30;vrStep=0;vrCrop='';showOut('vrOut','🏆 Amala Katila! +30 Points! +Rs 40! Aau thare Mati Khola!');up()}
+// FIELD
+let tool='dig',farm=Array(8).fill('🟫');
+function setTool(t){tool=t;document.getElementById('tool').innerText=t=='dig'?'⛏️ Khola':t=='sow'?'🌱 Bua':t=='water'?'💧 Pani':'🌾 Kata'}
+function renderFarm(){document.getElementById('farm').innerHTML=farm.map((s,i)=>'<button class="field" onclick="clickField('+i+')">'+s+'</button>').join('')}
+function clickField(i){let seed=document.getElementById('seed').value;
+if(tool=='dig'&&farm[i]=='🟫')farm[i]='🕳️';
+else if(tool=='sow'&&farm[i]=='🕳️')farm[i]='🌱';
+else if(tool=='water'&&farm[i]=='🌱')farm[i]='🌿';
+else if(tool=='water'&&farm[i]=='🌿')farm[i]=seed;
+else if(tool=='harvest'&&['🌾','🥔','🧅','🍅','🌽'].includes(farm[i])){farm[i]='🟫';harvest++;earn+=30;pts+=20}
+else return;renderFarm();up()}
+function sellAll(){if(earn==0)return alert('Pahale Amala kata!');money+=earn;alert('💰 Bikri! +Rs '+earn);earn=0;up()}
+// TAILORING VR
+let tailorStep=0;
+function vrTailor(a){let v=document.getElementById('tailorView');let b=document.getElementById('tailorOut');b.style.display='block';
+if(a=='measure'){v.innerText='📏👕';b.innerText='📏 Mapa: Chhati 32, Lamba 26, Hata 20 - Mapa neigala! +10'}
+if(a=='cut'){v.innerText='✂️👕';b.innerText='✂️ Kapada katila - Thik kata! +10'}
+if(a=='stitch'){v.innerText='🧵👕';b.innerText='🧵 Silaai chaluchi... Suta laguchi... +10'}
+if(a=='press'){v.innerText='👔✨';b.innerText='🏆 SHIRT READY! Press heigala! Customer khusi! +30'}pts+=10;if(a=='press')pts+=20;up()}
+// REPAIR VR
+let repaired=0;
+function vrRepair(t){let b=document.getElementById('repairOut');b.style.display='block';if(t=='nal'){document.getElementById('houseView').innerText='🏠💡🚪';b.innerText='🔧 Nal Thik! Pani band heigala! +20'}if(t=='light'){document.getElementById('houseView').innerText='🏠💧🚪';b.innerText='💡 Light Jalila! Ghara alua heigala! +20'}if(t=='door'){document.getElementById('houseView').innerText='🏠💧💡';b.innerText='🚪 Kabaat Thik! +20'}if(t=='paint'){document.getElementById('houseView').innerText='🏠✨✨';b.innerText='🎨 Ghara Nua jemiti! +20'}pts+=20;up()}
+function vrCode(){let b=document.getElementById('codeOut');b.style.display='block';b.innerText='💻 CODE:\nprint("Namaskar")\n= Computer Namaskar lekhiba!\nTume Coder! +20';document.getElementById('codeView').innerText='👨‍💻 ✅';pts+=20;up()}
+renderFarm();up();
 </script></body></html>
